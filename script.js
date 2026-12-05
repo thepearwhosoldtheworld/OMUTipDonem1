@@ -12,48 +12,77 @@ const kurullar = [
     { id: 'k8', akts: 9 }                       // 8. Blok: Destek ve Hareket
 ];
 
+// Bir input kutusundaki notu okur.
+// Boşsa null, 0-100 dışında ya da sayı değilse NaN döner.
+function notOku(id) {
+    const inputElem = document.getElementById(id);
+    if (!inputElem || inputElem.value.trim() === '') return null;
+    const val = parseFloat(inputElem.value);
+    if (isNaN(val) || val < 0 || val > 100) return NaN;
+    return val;
+}
+
+const alanAdlari = {
+    k1: '1. Blok', k2: '2. Blok', k3: '3. Blok', k4: '4. Blok',
+    k5: '5. Blok', k6: '6. Blok', k7: '7. Blok', k8: '8. Blok',
+    mdu: 'MDÜ', pdo: 'PDÖ', 'final-input': 'Final'
+};
+
 function hesapla() {
     let agirlikliToplam = 0;
     let girilenAktsToplami = 0;
-    let kullaniciNotGirdiMi = false;
+    let girilenKurulSayisi = 0;
+    const hataliAlanlar = [];
 
     // 1. Kurul notlarını topla
     for (let k of kurullar) {
-        const inputElem = document.getElementById(k.id);
-        let val = inputElem ? parseFloat(inputElem.value) : NaN;
+        let val = notOku(k.id);
 
         // Uyum haftası için değer boşsa varsayılan 100 al
-        if (k.defaultVal !== undefined && isNaN(val)) {
+        if (k.defaultVal !== undefined && (val === null || isNaN(val))) {
             val = k.defaultVal;
         }
 
-        if (!isNaN(val) && val >= 0 && val <= 100) {
-            agirlikliToplam += val * k.akts;
-            girilenAktsToplami += k.akts;
-
-            if (k.id !== 'k_uyum') {
-                kullaniciNotGirdiMi = true;
-            }
+        if (val === null) continue;
+        if (isNaN(val)) {
+            hataliAlanlar.push(alanAdlari[k.id] || k.id);
+            continue;
         }
+
+        agirlikliToplam += val * k.akts;
+        girilenAktsToplami += k.akts;
+        if (k.id !== 'k_uyum') girilenKurulSayisi++;
     }
 
-    if (!kullaniciNotGirdiMi) {
+    // MDÜ ve PDÖ (Boş bırakılırsa 100 varsayılır)
+    let mdu = notOku('mdu');
+    let pdo = notOku('pdo');
+    // Opsiyonel Final Notu Kutusu
+    const girilenFinal = notOku('final-input');
+
+    if (Number.isNaN(mdu)) hataliAlanlar.push(alanAdlari.mdu);
+    if (Number.isNaN(pdo)) hataliAlanlar.push(alanAdlari.pdo);
+    if (Number.isNaN(girilenFinal)) hataliAlanlar.push(alanAdlari['final-input']);
+
+    if (hataliAlanlar.length > 0) {
+        alert("Notlar 0 ile 100 arasında olmalıdır. Lütfen şu alanları kontrol edin: " + hataliAlanlar.join(', '));
+        return;
+    }
+
+    if (girilenKurulSayisi === 0) {
         alert("Lütfen en az bir kurul sınav notu giriniz.");
         return;
     }
 
+    if (mdu === null) mdu = 100;
+    if (pdo === null) pdo = 100;
+
     // Blok Ortalaması
     const blokOrtalamasi = agirlikliToplam / girilenAktsToplami;
-
-    // MDÜ ve PDÖ (Boş bırakılırsa 100 varsayılır)
-    const mduInput = document.getElementById('mdu');
-    const pdoInput = document.getElementById('pdo');
-    const mdu = (mduInput && mduInput.value !== '') ? parseFloat(mduInput.value) : 100;
-    const pdo = (pdoInput && pdoInput.value !== '') ? parseFloat(pdoInput.value) : 100;
-
-    // Opsiyonel Final Notu Kutusu
-    const finalInput = document.getElementById('final-input');
-    const girilenFinal = (finalInput && finalInput.value !== '') ? parseFloat(finalInput.value) : null;
+    const eksikKurulSayisi = kurullar.length - 1 - girilenKurulSayisi;
+    const eksikUyarisi = eksikKurulSayisi > 0
+        ? `<br><br><strong>Not:</strong> ${eksikKurulSayisi} blok notu girilmedi. Sonuç sadece girilen bloklara göre hesaplanmış bir tahmindir.`
+        : '';
 
     // Arayüz Elementleri
     const resultBox = document.getElementById('result-area');
@@ -95,7 +124,7 @@ function hesapla() {
             • MDÜ Katkısı (%10 - Not: ${mdu}): <strong>${(mdu * 0.10).toFixed(2)}</strong><br>
             • PDÖ Katkısı (%10 - Not: ${pdo}): <strong>${(pdo * 0.10).toFixed(2)}</strong><br>
             • Normalizasyon Çarpanı: <strong>100 / 95</strong><br>
-            <strong>Yıl Sonu Başarı Notunuz:</strong> [${hamToplam.toFixed(2)}] × (100/95) = <strong>${muafiyetNotu.toFixed(2)}</strong>
+            <strong>Yıl Sonu Başarı Notunuz:</strong> [${hamToplam.toFixed(2)}] × (100/95) = <strong>${muafiyetNotu.toFixed(2)}</strong>${eksikUyarisi}
         `;
         return;
     }
@@ -149,7 +178,7 @@ function hesapla() {
             • Final Katkısı (%25 - Not: ${girilenFinal}): <strong>${(girilenFinal * 0.25).toFixed(2)}</strong><br>
             • MDÜ Katkısı (%10 - Not: ${mdu}): <strong>${(mdu * 0.10).toFixed(2)}</strong><br>
             • PDÖ Katkısı (%10 - Not: ${pdo}): <strong>${(pdo * 0.10).toFixed(2)}</strong><br>
-            <strong>Yıl Sonu Notunuz:</strong> [${hamYilSonu.toFixed(2)}] × (100/95) = <strong>${gercekYilSonu.toFixed(2)}</strong>
+            <strong>Yıl Sonu Notunuz:</strong> [${hamYilSonu.toFixed(2)}] × (100/95) = <strong>${gercekYilSonu.toFixed(2)}</strong>${eksikUyarisi}
         `;
         return;
     }
@@ -194,7 +223,7 @@ function hesapla() {
         <strong>Final ile Geçme Hesabı:</strong><br>
         Formül: [(Blok × 0.50) + (Final × 0.25) + (MDÜ × 0.10) + (PDÖ × 0.10)] × (100/95) ≥ 69.50<br>
         • Final barajı en az <strong>49.50</strong> puandır.<br>
-        • Final notunuz açıklandığında yukarıdaki kutucuğa yazarak kesinleşen ortalamanızı görebilirsiniz.
+        • Final notunuz açıklandığında yukarıdaki kutucuğa yazarak kesinleşen ortalamanızı görebilirsiniz.${eksikUyarisi}
     `;
 }
 
