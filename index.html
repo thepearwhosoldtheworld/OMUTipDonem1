@@ -101,6 +101,19 @@
                     <i class="fa-solid fa-chevron-right"></i>
                 </div>
             </a>
+            <!-- Kart 5: Uygulamayı Yükle (install.js gösterir) -->
+            <button type="button" id="install-btn" class="card install-card hidden">
+                <div class="card-icon icon-install">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Uygulamayı Yükle</h3>
+                    <p>Ana ekrana ekleyip uygulama gibi kullanın</p>
+                </div>
+                <div class="card-arrow">
+                    <i class="fa-solid fa-download"></i>
+                </div>
+            </button>
         </main>
 
         <!-- Alt Bilgi (Footer) -->
@@ -112,5 +125,17 @@
         </footer>
     </div>
 
+    <!-- Ana ekrana ekleme adımları -->
+    <div id="install-sheet" class="install-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+        <div class="install-panel">
+            <div class="install-head">
+                <h3 id="install-title"><i class="fa-solid fa-mobile-screen-button"></i> Ana Ekrana Ekle</h3>
+                <button type="button" class="install-close" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="install-steps" class="install-steps"></div>
+        </div>
+    </div>
+
+    <script src="install.js" defer></script>
 </body>
 </html>
