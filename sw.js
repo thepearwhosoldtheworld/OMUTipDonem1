@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piriformis-v8';
+const CACHE_NAME = 'piriformis-v9';
 
 // Kurulumda önbelleğe alınan temel dosyalar (Cloudflare .html'siz adresleri kullanıyor)
 const CORE_ASSETS = [
@@ -23,7 +23,13 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       // Bir dosya alınamazsa kurulum tamamen başarısız olmasın
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) =>
+        fetch(url, { cache: 'no-cache' }).then((response) => {
+          if (response.ok && !isHtmlFallback(new URL(url, self.location), response)) {
+            return cache.put(url, response);
+          }
+        })
+      )))
       .then(() => self.skipWaiting())
   );
 });
@@ -58,6 +64,13 @@ async function fromCache(request) {
   return alt ? caches.match(alt, { ignoreSearch: true }) : undefined;
 }
 
+// Sunucu olmayan bir dosya için (ör. resim) HTML sayfa döndürdüyse önbelleğe alma
+function isHtmlFallback(url, response) {
+  const type = response.headers.get('content-type') || '';
+  const ext = (url.pathname.match(/\.([a-z0-9]+)$/i) || [])[1];
+  return type.includes('text/html') && !!ext && ext.toLowerCase() !== 'html';
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -72,7 +85,7 @@ self.addEventListener('fetch', (event) => {
     fetch(request)
       .then((response) => {
         const cacheable = sameOrigin
-          ? (response.ok && response.type === 'basic' && !response.redirected)
+          ? (response.ok && response.type === 'basic' && !response.redirected && !isHtmlFallback(url, response))
           : (response.ok || response.type === 'opaque');
         if (cacheable) {
           const copy = response.clone();
