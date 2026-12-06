@@ -819,6 +819,22 @@ h1 {
 }
 
 /* Gizli armut */
+.egg-sheet .install-panel {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+.egg-poem {
+    line-height: 1.7;
+    margin-bottom: 14px !important;
+}
+
+.egg-poem:last-child {
+    margin-bottom: 0 !important;
+    font-weight: 600;
+}
+
 #armut {
     cursor: default;
     user-select: none;
