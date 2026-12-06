@@ -28,7 +28,7 @@ const alanAdlari = {
     mdu: 'MDÜ', pdo: 'PDÖ', 'final-input': 'Final'
 };
 
-async function hesapla() {
+function hesapla() {
     let agirlikliToplam = 0;
     let girilenAktsToplami = 0;
     let girilenKurulSayisi = 0;
@@ -72,16 +72,6 @@ async function hesapla() {
     if (girilenKurulSayisi === 0) {
         alert("Lütfen en az bir kurul sınav notu giriniz.");
         return;
-    }
-
-    // Tüm bloklar girildiyse gizli armudu dene
-    if (girilenKurulSayisi === kurullar.length - 1 && window.Armut) {
-        const blokNotlari = kurullar.filter(k => k.id !== 'k_uyum').map(k => notOku(k.id));
-        if (await window.Armut.tryCalc(blokNotlari)) {
-            const resultBox = document.getElementById('result-area');
-            if (resultBox) resultBox.classList.add('hidden');
-            return;
-        }
     }
 
     if (mdu === null) mdu = 100;

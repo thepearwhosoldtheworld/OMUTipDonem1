@@ -1,37 +1,41 @@
 // Armutları seviniz.
-// Üç gizli armudun da sahibi bulundu; her biri artık teşekkür mesajı gösterir.
 (function () {
   const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i').trim();
 
+  const SIIR = [
+    ['Dalında sabırla olgunlaşır,', 'Acele etmez, telaş bilmez;', 'Komite haftası gelse bile', 'Armut bir kez olsun pes etmez.'],
+    ['Kalçanın derininde bir kas yatar,', 'Adını senden almış, ne şerefli;', 'Piriformis der kitaplar ona,', 'Armut biçimli, sessiz, temkinli.'],
+    ['Lifiyle dosttur sindirime,', 'C vitaminiyle kalkan olur;', 'Gece ders çalışan yorgun beyne', 'Bir dilim armut derman olur.'],
+    ['Elma meşhurdur, muz kibirli,', 'Portakal hep güneşte gezer;', 'Armut ise alçakgönüllü,', 'Ağacın altında seni bekler.'],
+    ['İşte bu yüzden, sevgili dostum:', 'Armutları seviniz, armutları koruyunuz.'],
+  ];
+
   // ---------- Pencere ----------
   let sheet = null;
-  function openSheet(html) {
+  function showPoem() {
     if (!sheet) {
       sheet = document.createElement('div');
       sheet.className = 'install-sheet egg-sheet';
       sheet.setAttribute('role', 'dialog');
       sheet.setAttribute('aria-modal', 'true');
-      sheet.innerHTML = '<div class="install-panel"><div class="install-head"><h3>Gizli Armut</h3>' +
+      sheet.setAttribute('aria-labelledby', 'egg-title');
+      sheet.innerHTML = '<div class="install-panel"><div class="install-head"><h3 id="egg-title">Armutları Neden Sevmeliyiz?</h3>' +
         '<button type="button" class="install-close" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>' +
-        '<div class="install-steps egg-body"></div></div>';
+        '<div class="install-steps egg-body">' +
+        SIIR.map((dortluk) => '<p class="egg-poem">' + dortluk.join('<br>') + '</p>').join('') +
+        '</div></div>';
       sheet.addEventListener('click', (e) => {
         if (e.target === sheet || e.target.closest('.install-close')) closeSheet();
       });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
       document.body.appendChild(sheet);
     }
-    sheet.querySelector('.egg-body').innerHTML = html;
+    sheet.querySelector('.install-panel').scrollTop = 0;
     sheet.classList.remove('hidden');
   }
   function closeSheet() { if (sheet) sheet.classList.add('hidden'); }
 
-  function showFound() {
-    openSheet(
-      '<p><strong>Bu gizli armut bulundu!</strong></p>' +
-      '<p>Hediyesi sahibine ulaştı. Sitedeki tüm gizli armutlar bulundu, katılan herkese teşekkürler.</p>');
-  }
-
-  // ---------- 1) Footer'a 7 dokunuş ----------
+  // ---------- 1) "Armutları seviniz." yazısına 7 dokunuş ----------
   const armut = document.getElementById('armut');
   if (armut) {
     let count = 0, last = 0;
@@ -39,18 +43,11 @@
       const now = Date.now();
       count = (now - last < 1500) ? count + 1 : 1;
       last = now;
-      if (count >= 7) { count = 0; showFound(); }
+      if (count >= 7) { count = 0; showPoem(); }
     });
   }
 
-  // ---------- 2) Hesaplayıcı: tüm bloklar 50 ----------
-  // script.js tüm blok notları girildiğinde çağırır; armut açılırsa true döner
-  async function tryCalc(values) {
-    if (values.every((v) => parseFloat(v) === 50)) { showFound(); return true; }
-    return false;
-  }
-
-  // ---------- 3) Kaynaklar araması ----------
+  // ---------- 2) Kaynaklar araması: "piriformis" ya da "armut" ----------
   const search = document.getElementById('archive-search');
   if (search) {
     let timer = null, shownFor = '';
@@ -61,10 +58,8 @@
       shownFor = '';
       if (v !== 'piriformis' && v !== 'armut') return;
       timer = setTimeout(() => {
-        if (norm(search.value) === v) { shownFor = v; showFound(); }
+        if (norm(search.value) === v) { shownFor = v; showPoem(); }
       }, 400);
     });
   }
-
-  window.Armut = { tryCalc };
 })();
