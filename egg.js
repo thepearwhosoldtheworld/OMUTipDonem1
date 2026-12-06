@@ -1,26 +1,7 @@
 // Armutları seviniz.
+// Üç gizli armudun da sahibi bulundu; her biri artık teşekkür mesajı gösterir.
 (function () {
-  const ITER = 100000;
-  const D = {"hesap":[["td1ucq5T8Mzz6cn+YhoIWg==","d5MqKb3C1y7ICjTL","76YQTbDMtcWloGrPT/eGkOfzuKsYWncX4A=="]],"arama":[["PI8now2CwsWd+NintKnw0Q==","4MdAB1V/viST9T5R","KkVfHJKZQDx8eb/Nky/a/qTvpLWY2Q=="],["n3l41aymF8UhpgehNvmyNg==","gyVHdY6mr5R5bUUx","cC/X2j1Qp2AkCdM4j5Up4QZeIT5Ybw=="]]};
-
-  const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9|]/g, '');
-  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-
-  async function tryOpen(secret, list) {
-    if (!window.crypto || !crypto.subtle) return null;
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(secret)), 'PBKDF2', false, ['deriveKey']);
-    for (const [salt, iv, ct] of list) {
-      try {
-        const key = await crypto.subtle.deriveKey(
-          { name: 'PBKDF2', salt: bytes(salt), iterations: ITER, hash: 'SHA-256' },
-          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(ct));
-        return new TextDecoder().decode(plain);
-      } catch (e) { /* yanlış */ }
-    }
-    return null;
-  }
+  const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i').trim();
 
   // ---------- Pencere ----------
   let sheet = null;
@@ -44,21 +25,13 @@
   }
   function closeSheet() { if (sheet) sheet.classList.add('hidden'); }
 
-  function showPrize(word) {
-    const safe = word.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-    openSheet(
-      '<p><strong>Tebrikler, gizli armudu buldun!</strong></p>' +
-      '<p>Bu ekranın görüntüsünü al ve aşağıdaki gizli kelimeyle birlikte WhatsApp\'tan sitenin sahibine yaz. İlk yazan hediyeyi kazanır.</p>' +
-      '<p class="egg-word">Gizli kelime: <strong>' + safe + '</strong></p>');
-  }
-
   function showFound() {
     openSheet(
       '<p><strong>Bu gizli armut bulundu!</strong></p>' +
-      '<p>Hediyesi sahibine ulaştı. Ama sitede başka gizli armutlar da var, aramaya devam.</p>');
+      '<p>Hediyesi sahibine ulaştı. Sitedeki tüm gizli armutlar bulundu, katılan herkese teşekkürler.</p>');
   }
 
-  // ---------- 1) Footer'a 7 dokunuş (bulundu) ----------
+  // ---------- 1) Footer'a 7 dokunuş ----------
   const armut = document.getElementById('armut');
   if (armut) {
     let count = 0, last = 0;
@@ -70,11 +43,10 @@
     });
   }
 
-  // ---------- 2) Hesaplayıcı ----------
-  // script.js tüm blok notları girildiğinde çağırır; bulunursa true döner
+  // ---------- 2) Hesaplayıcı: tüm bloklar 50 ----------
+  // script.js tüm blok notları girildiğinde çağırır; armut açılırsa true döner
   async function tryCalc(values) {
-    const word = await tryOpen(values.map((v) => String(parseFloat(v))).join('|'), D.hesap);
-    if (word) { showPrize(word); return true; }
+    if (values.every((v) => parseFloat(v) === 50)) { showFound(); return true; }
     return false;
   }
 
@@ -87,10 +59,9 @@
       const v = norm(search.value);
       if (v === shownFor) return;
       shownFor = '';
-      if (v.length < 4 || v.length > 12) return;
-      timer = setTimeout(async () => {
-        const word = await tryOpen(v, D.arama);
-        if (word && norm(search.value) === v) { shownFor = v; showPrize(word); }
+      if (v !== 'piriformis' && v !== 'armut') return;
+      timer = setTimeout(() => {
+        if (norm(search.value) === v) { shownFor = v; showFound(); }
       }, 400);
     });
   }

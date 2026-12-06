@@ -819,37 +819,6 @@ h1 {
 }
 
 /* Gizli armut */
-.egg-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 12px;
-}
-
-.egg-input {
-    width: 100%;
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid var(--glass-border);
-    color: #ffffff;
-    padding: 12px 14px;
-    border-radius: 12px;
-    font-size: 16px; /* iOS'ta odaklanınca yakınlaştırmasın */
-    outline: none;
-}
-
-.egg-input:focus {
-    border-color: var(--apple-blue);
-}
-
-.egg-word {
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    font-size: 15px;
-}
-
 #armut {
     cursor: default;
     user-select: none;
