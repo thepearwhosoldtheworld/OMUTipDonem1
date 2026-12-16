@@ -37,6 +37,8 @@
             <p class="subtitle">Ders kaynakları, çıkmış sorular ve not hesaplayıcı</p>
         </header>
 
+        <main class="page-main">
+
         <!-- Arama: simge dokununca genişleyip kutuya dönüşür (ui.js) -->
         <form class="home-search" action="kaynaklar" method="get" role="search">
             <button type="button" class="hs-toggle" aria-label="Kaynaklarda ara" aria-expanded="false">
@@ -46,7 +48,7 @@
             <input type="search" name="q" class="hs-input" placeholder="Blok, ders veya kaynak ara" enterkeyhint="search" autocomplete="off" tabindex="-1" aria-label="Kaynaklarda ara">
         </form>
 
-        <main class="home-main">
+        <div class="home-main">
             <!-- Ana kart: Kaynaklar (sitenin asıl amacı) -->
             <a href="kaynaklar.html" class="hero-card">
                 <div class="hero-top">
@@ -100,14 +102,17 @@
                     <i class="fa-solid fa-download row-chevron"></i>
                 </button>
             </nav>
-        </main>
+        </div>
 
         <!-- Destek (Kreosus) -->
         <a href="https://kreosus.com/thepearwhosoldtheworld" target="_blank" rel="noopener noreferrer" class="support-link">
             <span class="liquid-heart" aria-hidden="true"><i class="fa-regular fa-heart lh-outline"></i><i class="fa-solid fa-heart lh-fill"></i></span> Bana destek ol!
         </a>
 
+        </main>
+
         <!-- Alt Bilgi (Footer) -->
+
         <footer class="footer">
             <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026 • Ahmet Efe Akbulut</p>
             <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir. <span id="armut">Armutları seviniz.</span></p>
