@@ -26,102 +26,82 @@
     </script>
 </head>
 <body>
-<!-- Yüzen Destek Butonu (Kreosus) -->
-    <a href="https://kreosus.com/thepearwhosoldtheworld" target="_blank" rel="noopener noreferrer" class="support-btn" aria-label="Bana destek ol!">
-    <i class="fa-solid fa-heart support-icon"></i>
-    <span class="support-text">Bana destek ol!</span>
-</a>
-    
-    <div class="container">
-        <!-- Başlık & Karşılama Alanı -->
+
+    <div class="container home-layout">
+        <!-- Başlık -->
         <header class="header">
             <div class="logo-badge">
                 <i class="fa-solid fa-stethoscope"></i>
             </div>
             <h1>OMÜ Tıp Dönem 1 Portalı</h1>
-            <p class="subtitle">1. Sınıf Not Hesaplayıcı, Komite Kaynakları ve Soru Arşivi</p>
+            <p class="subtitle">Ders kaynakları, çıkmış sorular ve not hesaplayıcı</p>
         </header>
 
-        <!-- Yönlendirme Kartları -->
-        <main class="cards-grid">
-            <!-- Kart 1: Not Hesaplayıcı -->
-            <a href="hesaplayici.html" class="card">
-                <div class="card-icon icon-calculator">
-                    <i class="fa-solid fa-calculator"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Dönem 1 Not Hesaplayıcı</h3>
-                    <p>Blok ortalaması, finalsiz geçme ihtimali ve gereken final barajı</p>
-                </div>
-                <div class="card-arrow">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </div>
-            </a>
-
-            <!-- Kart 2: Ders Kaynakları & Arşiv -->
-            <a href="kaynaklar.html" class="card">
-                <div class="card-icon icon-archive">
-                    <i class="fa-solid fa-folder-open"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Ders Kaynakları & Arşiv</h3>
-                    <p>1. Sınıf blok Drive arşivleri, çıkmış sorular ve özet notlar</p>
-                </div>
-                <div class="card-arrow">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </div>
-            </a>
-
-            <!-- Kart 3: Geri Bildirim & İletişim -->
-            <a href="iletisim.html" class="card">
-                <div class="card-icon icon-feedback">
-                    <i class="fa-solid fa-comments"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Geri Bildirim & İletişim</h3>
-                    <p>Hatalı soru/hesap bildirimleri ve kaynak ekleme önerileri</p>
-                </div>
-                <div class="card-arrow">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </div>
-            </a>
-            <!-- Kart 4: OMÜ Tıp Genel Portalı (Arkadaşının Sitesi) -->
-            <a href="https://omu-tipplatformu.vercel.app/" target="_blank" rel="noopener noreferrer" class="card portal-redirect-card">
-                <div class="card-icon icon-redirect">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-                <div class="card-content">
-                    <div class="card-title-row">
-                        <h3>OMÜ Üst Dönemler Portalı</h3>
-                        <span class="external-pill">Üst Dönemler</span>
+        <main class="home-main">
+            <!-- Ana kart: Kaynaklar (sitenin asıl amacı) -->
+            <a href="kaynaklar.html" class="hero-card">
+                <div class="hero-top">
+                    <div class="hero-icon">
+                        <i class="fa-solid fa-folder-open"></i>
                     </div>
-                    <p>Üst dönemler genel not hesaplayıcı ve ders arşivine geçiş yapın</p>
+                    <div>
+                        <h2>Ders Kaynakları & Arşiv</h2>
+                        <p>Blok notları, çıkmış sorular ve Drive arşivleri</p>
+                    </div>
                 </div>
-                <div class="card-arrow">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </div>
+                <span class="hero-cta">Kaynaklara git <i class="fa-solid fa-arrow-right"></i></span>
             </a>
-            <!-- Kart 5: Uygulamayı Yükle (install.js gösterir) -->
-            <button type="button" id="install-btn" class="card install-card hidden">
-                <div class="card-icon icon-install">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Uygulamayı Yükle</h3>
-                    <p>Ana ekrana ekleyip uygulama gibi kullanın</p>
-                </div>
-                <div class="card-arrow">
-                    <i class="fa-solid fa-download"></i>
-                </div>
-            </button>
+
+            <!-- Diğer bölümler -->
+            <nav class="list-group" aria-label="Diğer bölümler">
+                <a href="hesaplayici.html" class="list-row">
+                    <span class="row-icon tint-green"><i class="fa-solid fa-calculator"></i></span>
+                    <span class="row-text">
+                        <span class="row-title">Not Hesaplayıcı</span>
+                        <span class="row-sub">Blok ortalaması ve gereken final</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right row-chevron"></i>
+                </a>
+
+                <a href="iletisim.html" class="list-row">
+                    <span class="row-icon tint-orange"><i class="fa-solid fa-comments"></i></span>
+                    <span class="row-text">
+                        <span class="row-title">Geri Bildirim & İletişim</span>
+                        <span class="row-sub">Hata bildir, kaynak öner</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right row-chevron"></i>
+                </a>
+
+                <a href="https://omu-tipplatformu.vercel.app/" target="_blank" rel="noopener noreferrer" class="list-row">
+                    <span class="row-icon tint-gray"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span class="row-text">
+                        <span class="row-title">Üst Dönemler Portalı <span class="external-pill">Dış site</span></span>
+                        <span class="row-sub">Üst dönemler için hesaplayıcı ve arşiv</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square row-chevron"></i>
+                </a>
+
+                <!-- install.js uygulama olarak açılmadıysa gösterir -->
+                <button type="button" id="install-btn" class="list-row hidden">
+                    <span class="row-icon tint-purple"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                    <span class="row-text">
+                        <span class="row-title">Uygulamayı Yükle</span>
+                        <span class="row-sub">Ana ekrana ekleyip uygulama gibi kullan</span>
+                    </span>
+                    <i class="fa-solid fa-download row-chevron"></i>
+                </button>
+            </nav>
         </main>
+
+        <!-- Destek (Kreosus) -->
+        <a href="https://kreosus.com/thepearwhosoldtheworld" target="_blank" rel="noopener noreferrer" class="support-link">
+            <i class="fa-solid fa-heart"></i> Bana destek ol!
+        </a>
 
         <!-- Alt Bilgi (Footer) -->
         <footer class="footer">
-            <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026</p>
-            <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir.</p>
-            <p class="disclaimer">Ahmet Efe Akbulut tarafından hazırlanmıştır.</p>
-            <p class="disclaimer" id="armut">Armutları seviniz.</p>
+            <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026 • Ahmet Efe Akbulut</p>
+            <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir. <span id="armut">Armutları seviniz.</span></p>
         </footer>
     </div>
 
