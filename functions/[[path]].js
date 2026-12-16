@@ -51,7 +51,8 @@ async function denemeSayaci(request, origin) {
 function sayfa(env) {
   const bulundu = env.ARMUT_BULUNDU === '1';
   const icerik = bulundu
-    ? '<h2>Bu gizli armut bulundu!</h2><p class="subtitle">Hediyesi sahibine ulaştı. Katılan herkese teşekkürler.</p>'
+    ? '<h2 style="margin-bottom:10px">Bu gizli armut bulundu!</h2>' +
+      '<p class="subtitle">Ama bulan arkadaşım, bu linki unutma: ileride burada sana ve bulan herkese özel küçük sürprizlerim olacak.</p>'
     : '<p class="subtitle" style="margin-bottom:18px">' + esc(env.ARMUT_SORU || '') + '</p>' +
       '<form id="f" autocomplete="off">' +
       '<div class="search-box-wrap"><input id="c" style="padding-left:16px" maxlength="120" placeholder="Cevabın" required></div>' +
@@ -70,7 +71,7 @@ function sayfa(env) {
       'try{const r=await fetch(location.pathname,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cevap:c.value})});' +
       'const d=await r.json();' +
       'if(r.status===429){m.textContent="Çok fazla deneme yaptın, biraz sonra tekrar dene.";return}' +
-      'if(d.bulundu){f.remove();m.innerHTML="<strong>Bu gizli armut bulundu!</strong><br>Hediyesi sahibine ulaştı.";return}' +
+      'if(d.bulundu){f.remove();m.innerHTML="<strong>Bu gizli armut bulundu!</strong><br>Ama bulan arkadaşım, bu linki unutma: ileride burada sana ve bulan herkese özel küçük sürprizlerim olacak.";return}' +
       'if(!d.dogru){m.textContent="Yanlış cevap, tekrar dene.";return}' +
       'f.remove();m.innerHTML="<strong style=\\"font-size:18px;color:#fff\\">Tebrikler, gizli armudu buldun!</strong><br><br>Bu ekranın görüntüsünü al ve aşağıdaki gizli kelimeyle birlikte WhatsApp\\u2019tan sitenin sahibine yaz. İlk yazan hediyeyi kazanır.<br><br>Gizli kelime:<br><strong id=\\"k\\" style=\\"color:#fff\\"></strong>";' +
       'document.getElementById("k").textContent=d.kelime' +
