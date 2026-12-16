@@ -73,8 +73,10 @@
                     <h2>Blok (Kurul) Sınav Notları</h2>
                     <p class="section-desc">Toplam 42 AKTS üzerinden ağırlıklı hesaplanır.</p>
                 </div>
-                <button type="button" class="text-action-btn" onclick="sifirla()">
-                    <i class="fa-solid fa-rotate-right"></i> Temizle
+                <!-- Yanlışlıkla silinmesin diye basılı tutarak temizlenir (ui.js) -->
+                <button type="button" id="clear-btn" class="text-action-btn hold-btn" aria-label="Notları temizlemek için basılı tutun">
+                    <span class="hold-fill" aria-hidden="true"></span>
+                    <span class="hold-label"><i class="hold-icon fa-solid fa-rotate-right"></i> <span class="hold-text">Temizle</span></span>
                 </button>
             </div>
 
@@ -143,7 +145,7 @@
                 <div class="komite-row">
                     <div class="row-info">
                         <span class="komite-badge">6. Blok</span>
-                        <span class="komite-name">Mikroçevrede Denge (MÇD)</span>
+                        <span class="komite-name">Mikroçevrede Denge</span>
                         <span class="akts-pill">5 AKTS</span>
                     </div>
                     <input type="number" id="k6" class="score-input" min="0" max="100" placeholder="0-100">
@@ -164,7 +166,7 @@
                     <div class="row-info">
                         <span class="komite-badge">8. Blok</span>
                         <span class="komite-name">Destek ve Hareket</span>
-                        <span class="akts-pill high-akts">9 AKTS</span>
+                        <span class="akts-pill">9 AKTS</span>
                     </div>
                     <input type="number" id="k8" class="score-input" min="0" max="100" placeholder="0-100">
                 </div>
@@ -268,5 +270,6 @@
 
     <!-- Hesaplama Motoru -->
     <script src="script.js"></script>
+    <script src="ui.js" defer></script>
 </body>
 </html>

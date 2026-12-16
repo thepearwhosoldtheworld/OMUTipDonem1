@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piriformis-v13';
+const CACHE_NAME = 'piriformis-v21';
 
 // Kurulumda önbelleğe alınan temel dosyalar (Cloudflare .html'siz adresleri kullanıyor)
 const CORE_ASSETS = [
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   '/iletisim',
   '/style.css',
   '/script.js',
+  '/ui.js',
   '/install.js',
   '/egg.js',
   '/manifest.json',

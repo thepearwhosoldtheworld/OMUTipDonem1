@@ -99,8 +99,10 @@
                     <textarea id="message" name="message" rows="5" placeholder="Hatanın detayını veya paylaşmak istediğiniz Drive linkini buraya yazabilirsiniz..." required></textarea>
                 </div>
 
-                <button type="submit" class="main-cta-btn">
-                    <i class="fa-solid fa-paper-plane"></i> Gönder
+                <!-- Gönderirken ilerleme çubuğuna dönüşür (ui.js) -->
+                <button type="submit" class="main-cta-btn progress-btn">
+                    <span class="pb-bar" aria-hidden="true"></span>
+                    <span class="pb-label" aria-live="polite"><i class="pb-icon fa-solid fa-paper-plane"></i> <span class="pb-text">Gönder</span></span>
                 </button>
             </form>
         </div>
@@ -111,5 +113,6 @@
         </footer>
     </div>
 
+    <script src="ui.js" defer></script>
 </body>
 </html>

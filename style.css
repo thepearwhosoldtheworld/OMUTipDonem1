@@ -1,9 +1,9 @@
 :root {
     /* Apple Karanlık Mod Cam Paleti */
     --apple-bg: #000000;
-    --glass-surface: rgba(255, 255, 255, 0.05);
-    --glass-surface-hover: rgba(255, 255, 255, 0.09);
-    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-surface: rgba(28, 28, 30, 0.9);
+    --glass-surface-hover: rgba(44, 44, 46, 0.94);
+    --glass-border: rgba(255, 255, 255, 0.1);
     --glass-border-hover: rgba(255, 255, 255, 0.25);
     
     /* Tipografi Renkleri */
@@ -46,7 +46,7 @@ body::before {
     inset: 0;
     z-index: -1;
     background-image:
-        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.82) 40%, rgba(0, 0, 0, 0.95) 75%, #000 100%),
         url('arka-plan.jpg');
     background-size: cover;
     background-position: center;
@@ -104,7 +104,7 @@ body::before {
 
 .system-tag {
     font-size: 11px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--glass-surface);
     color: var(--text-secondary);
     border: 1px solid var(--glass-border);
     padding: 4px 10px;
@@ -155,74 +155,14 @@ h1 {
    BUZLU CAM KARTLAR (Glassmorphism Core)
    ========================================================== */
 
-.card-section, .calc-card, .card {
+.card-section {
     background: var(--glass-surface);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     box-shadow: 
         0 8px 32px 0 rgba(0, 0, 0, 0.36),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Ana Sayfa Kartları */
-.cards-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.card {
-    display: flex;
-    align-items: center;
-    padding: 18px 20px;
-    text-decoration: none;
-    color: inherit;
-}
-
-.card:hover {
-    background: var(--glass-surface-hover);
-    border-color: var(--glass-border-hover);
-    transform: scale(1.01);
-}
-
-.card-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    margin-right: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.card-content h3 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.card-content p {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin-top: 2px;
-}
-
-.card-arrow {
-    color: var(--text-tertiary);
-    font-size: 13px;
-    margin-left: auto;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.card:hover .card-arrow {
-    color: var(--text-primary);
-    transform: translateX(3px);
 }
 
 /* ==========================================================
@@ -236,7 +176,7 @@ h1 {
 }
 
 .rule-chip {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--glass-surface);
     border: 1px solid var(--glass-border);
     border-radius: 14px;
     padding: 10px 8px;
@@ -307,6 +247,7 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 10px 12px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid transparent;
@@ -321,8 +262,26 @@ h1 {
 
 .row-info {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 2px 8px;
+    min-width: 0;
+}
+
+/* Üstte küçük satır: blok etiketi ve AKTS; altta tam genişlikte blok adı */
+.row-info .komite-badge {
+    font-size: 10px;
+}
+
+.row-info .akts-pill {
+    order: 1;
+    font-size: 9px;
+    padding: 1px 5px;
+}
+
+.row-info .komite-name {
+    order: 2;
+    flex-basis: 100%;
 }
 
 .komite-badge {
@@ -346,17 +305,13 @@ h1 {
     border-radius: 6px;
 }
 
-.akts-pill.high-akts {
-    color: var(--apple-orange);
-    border-color: rgba(255, 159, 10, 0.2);
-}
-
 /* ==========================================================
    INPUT ALANLARI (Minimal Apple Glass)
    ========================================================== */
 
 .score-input {
     width: 68px;
+    flex-shrink: 0;
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--glass-border);
     color: #ffffff;
@@ -383,11 +338,6 @@ h1 {
     padding: 6px 8px;
     border-radius: 8px;
     text-align: center;
-}
-
-.fixed-tag {
-    font-size: 11px;
-    color: var(--apple-green);
 }
 
 .grid-two {
@@ -422,7 +372,7 @@ h1 {
    APPLE TARZI BUTON (Frosted Pill CTA)
    ========================================================== */
 
-.main-cta-btn, .primary-btn {
+.main-cta-btn {
     width: 100%;
     padding: 14px;
     background: rgba(255, 255, 255, 0.95);
@@ -440,13 +390,13 @@ h1 {
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.main-cta-btn:hover, .primary-btn:hover {
+.main-cta-btn:hover {
     background: #ffffff;
     transform: scale(1.01);
     box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25);
 }
 
-.main-cta-btn:active, .primary-btn:active {
+.main-cta-btn:active {
     transform: scale(0.98);
 }
 
@@ -472,10 +422,8 @@ h1 {
     gap: 14px;
     padding: 14px 18px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--glass-surface);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
 }
 
 .status-banner h3 {
@@ -500,10 +448,8 @@ h1 {
 }
 
 .metric-card {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--glass-surface);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border-radius: 16px;
     padding: 14px;
     display: flex;
@@ -512,7 +458,7 @@ h1 {
 }
 
 .metric-card.highlight-card {
-    background: rgba(41, 151, 255, 0.08);
+    background: #13202e;
     border-color: rgba(41, 151, 255, 0.3);
 }
 
@@ -539,7 +485,7 @@ h1 {
 }
 
 .calc-explainer {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--glass-surface);
     border: 1px solid var(--glass-border);
     border-radius: 14px;
     padding: 14px 16px;
@@ -556,12 +502,24 @@ h1 {
    KAYNAKLAR & İLETİŞİM LİNKLERİ
    ========================================================== */
 
+.search-box-wrap {
+    position: relative;
+}
+
+.search-box-wrap .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
 .search-box-wrap input {
     width: 100%;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--glass-surface);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     color: var(--text-primary);
     padding: 12px 14px 12px 40px;
     border-radius: 12px;
@@ -572,7 +530,7 @@ h1 {
 
 .search-box-wrap input:focus {
     border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--glass-surface-hover);
 }
 
 .quick-links-grid, .contact-links-grid {
@@ -584,8 +542,6 @@ h1 {
 .quick-link-card, .contact-link-card {
     background: var(--glass-surface);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border-radius: 16px;
     padding: 14px;
     display: flex;
@@ -658,7 +614,6 @@ h1 {
 .text-blue  { color: var(--apple-blue) !important; }
 .text-amber { color: var(--apple-orange) !important; }
 .text-red   { color: var(--apple-red) !important; }
-.text-accent { color: var(--apple-blue) !important; }
 
 .hidden {
     display: none !important;
@@ -677,80 +632,8 @@ h1 {
 }
 
 /* ==========================================================
-   YÜZEN DESTEK BUTONU (KREOSUS APPLE GLASS)
-   ========================================================== */
-
-.support-btn {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 46px;
-    padding: 0 14px;
-    background: rgba(22, 22, 26, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border-radius: 980px; /* Apple hap / oval görünüm */
-    color: #ffffff !important;
-    text-decoration: none;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    cursor: pointer;
-}
-
-.support-icon {
-    font-size: 16px;
-    color: var(--apple-red, #ff453a); /* Sıcak kırmızı kalp */
-    transition: transform 0.2s ease;
-}
-
-.support-text {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    color: #ffffff;
-}
-
-/* Hover Efekti */
-.support-btn:hover {
-    background: rgba(34, 34, 40, 0.9);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-}
-
-.support-btn:hover .support-icon {
-    transform: scale(1.15);
-}
-
-/* Mobil Cihazlar */
-@media (max-width: 600px) {
-    .support-btn {
-        bottom: 18px;
-        right: 18px;
-        height: 42px;
-        padding: 0 12px;
-    }
-    .support-text {
-        font-size: 12px;
-    }
-}
-
-/* ==========================================================
    UYGULAMAYI YÜKLE BUTONU & ADIMLAR
    ========================================================== */
-
-.install-card {
-    width: 100%;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
 
 .install-sheet {
     position: fixed;
@@ -762,7 +645,6 @@ h1 {
     padding: 16px;
     padding-bottom: max(16px, env(safe-area-inset-bottom));
     background: rgba(0, 0, 0, 0.6);
-    animation: appleFade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .install-panel {
@@ -851,5 +733,461 @@ h1 {
 @media (min-width: 601px) {
     .install-sheet {
         align-items: center;
+    }
+}
+
+/* ==========================================================
+   ANA SAYFA: KAYNAKLAR ÖNCELİKLİ, SADE DÜZEN
+   ========================================================== */
+
+.home-layout {
+    gap: 20px;
+}
+
+.home-main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Ana kart: Kaynaklar */
+.hero-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, #16263a 0%, #1c1c1e 70%);
+    border: 1px solid rgba(41, 151, 255, 0.28);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+}
+
+.hero-card:hover {
+    border-color: rgba(41, 151, 255, 0.5);
+    transform: scale(1.01);
+}
+
+.hero-card:active {
+    transform: scale(0.99);
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--apple-blue);
+    background: rgba(41, 151, 255, 0.14);
+}
+
+.hero-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.hero-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+}
+
+.hero-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 980px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #000000;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Diğer bölümler: tek grup, ince satırlar (iOS Ayarlar gibi) */
+.list-group {
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.list-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.list-row + .list-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.list-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.row-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.tint-green  { color: var(--apple-green);  background: rgba(48, 209, 88, 0.14); }
+.tint-orange { color: var(--apple-orange); background: rgba(255, 159, 10, 0.14); }
+.tint-purple { color: #bf5af2;             background: rgba(191, 90, 242, 0.14); }
+.tint-gray   { color: var(--text-primary); background: rgba(255, 255, 255, 0.08); }
+
+.row-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.row-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.row-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.row-chevron {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.external-pill {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+
+/* Destek bağlantısı (artık kartların üstüne binmiyor) */
+.support-link {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 980px;
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.support-link i {
+    color: var(--apple-red);
+}
+
+.support-link:hover {
+    border-color: var(--glass-border-hover);
+}
+
+/* ==========================================================
+   MİKRO ETKİLEŞİMLER (ui.js)
+   ========================================================== */
+
+/* Pencere: dokunulan yerden büyüyerek açılır, oraya küçülerek kapanır */
+.install-sheet.is-opening { animation: sheetFadeIn 0.25s ease-out both; }
+.install-sheet.is-closing { animation: sheetFadeOut 0.2s ease-in both; }
+.install-sheet.is-opening .install-panel { animation: panelIn 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.08) both; }
+.install-sheet.is-closing .install-panel { animation: panelOut 0.2s ease-in both; }
+
+@keyframes sheetFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes panelIn  { from { opacity: 0; transform: scale(0.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes panelOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.5); } }
+
+/* Ana sayfa araması: hap şeklindeki buton genişleyip kutuya dönüşür */
+.home-search {
+    position: relative;
+    width: 190px;
+    max-width: 100%;
+    height: 46px;
+    margin: -4px auto 0;
+    border-radius: 980px;
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    transition: width 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.2s;
+}
+
+.home-search.open {
+    width: 100%;
+    border-color: rgba(41, 151, 255, 0.5);
+}
+
+.hs-toggle {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    background: transparent;
+    border: none;
+    border-radius: inherit;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.hs-toggle i {
+    color: var(--text-secondary);
+    transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.2s;
+}
+
+.hs-label {
+    white-space: nowrap;
+    transition: opacity 0.15s;
+}
+
+.home-search.open .hs-toggle {
+    pointer-events: none;
+    justify-content: flex-start;
+}
+
+.home-search.open .hs-toggle i {
+    color: var(--apple-blue);
+}
+
+.home-search.open .hs-label {
+    opacity: 0;
+}
+
+.hs-input {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 42px;
+    right: 14px;
+    width: calc(100% - 56px);
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 16px; /* iOS'ta odaklanınca yakınlaştırmasın */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s 0.15s;
+}
+
+.hs-input::-webkit-search-cancel-button {
+    filter: invert(1) opacity(0.5);
+}
+
+.home-search.open .hs-input {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hesaplayıcı: basılı tutarak temizle */
+.hold-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 6px 12px;
+    border-radius: 980px;
+    border: 1px solid var(--glass-border) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    flex-shrink: 0;
+}
+
+.hold-fill {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 69, 58, 0.3);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+.hold-btn.holding .hold-fill {
+    transform: scaleX(1);
+    transition: transform 0.8s linear;
+}
+
+.hold-btn.holding {
+    color: var(--apple-red);
+}
+
+.hold-btn.done {
+    color: var(--apple-green);
+}
+
+.hold-btn.done .hold-fill {
+    background: rgba(48, 209, 88, 0.22);
+    transform: scaleX(1);
+    transition: none;
+}
+
+.hold-label {
+    position: relative;
+    white-space: nowrap;
+}
+
+/* İletişim: gönder butonu ilerleme çubuğuna dönüşür */
+.progress-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: background 0.3s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pb-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: #ffffff;
+    z-index: -1;
+    transition: width 0.12s linear;
+}
+
+/* Yazı, altındaki zemine göre kendiliğinden siyah ya da beyaz görünür */
+.pb-label {
+    color: #ffffff;
+    mix-blend-mode: difference;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-btn.sending {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    cursor: progress;
+    transform: none;
+}
+
+.progress-btn.sent {
+    background: var(--apple-green);
+}
+
+.progress-btn.sent .pb-bar {
+    opacity: 0;
+}
+
+.progress-btn.sent .pb-label,
+.progress-btn.failed .pb-label {
+    mix-blend-mode: normal;
+    color: #000000;
+}
+
+.progress-btn.failed {
+    background: var(--apple-red);
+}
+
+.progress-btn:disabled {
+    opacity: 1;
+}
+
+/* Destek: kalp sıvı gibi dolup zıplar */
+.liquid-heart {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+}
+
+.liquid-heart i {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lh-fill {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.support-link:hover .lh-fill,
+.support-link.filled .lh-fill {
+    clip-path: inset(0 0 0 0);
+}
+
+.support-link.pop .liquid-heart {
+    animation: heartPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes heartPop {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.35); }
+    55%  { transform: scale(0.9); }
+    80%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Kaynaklar: arama sonucu yoksa */
+.no-results {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 18px 0 6px;
+}
+
+/* Hareketi azaltmayı açanlar için animasyonlar kapalı */
+@media (prefers-reduced-motion: reduce) {
+    .install-sheet, .install-panel, .home-search, .hs-toggle i, .hs-label, .hs-input,
+    .hold-fill, .pb-bar, .progress-btn, .lh-fill, .liquid-heart {
+        animation: none !important;
+        transition: none !important;
     }
 }
