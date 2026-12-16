@@ -2,14 +2,13 @@
 (function () {
   const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i').trim();
 
-  // Şiir Cloudflare'de durur; ilk açılışta alınır
-  let siir = null;
+  let data = null;
   async function getPoem() {
-    if (siir) return siir;
-    const r = await fetch('/api/siir', { cache: 'no-cache' });
-    if (!r.ok) throw new Error('siir');
-    siir = await r.json();
-    return siir;
+    if (data) return data;
+    const r = await fetch('/api/icerik', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(String(r.status));
+    data = await r.json();
+    return data;
   }
 
   // ---------- Pencere ----------
