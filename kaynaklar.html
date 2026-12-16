@@ -83,6 +83,8 @@
                 </div>
             </div>
 
+            <p id="no-results" class="no-results hidden">Sonuç bulunamadı. Başka bir kelime deneyin.</p>
+
             <div class="resource-cards-list" id="resource-list">
 
                 <!-- Hayatın Temeli -->
@@ -208,13 +210,29 @@
         const trLower = (str) => str.toLocaleLowerCase('tr').trim();
         const searchIndex = items.map(item => trLower(item.getAttribute('data-title') + ' ' + item.textContent));
 
+        const noResults = document.getElementById('no-results');
+
         searchInput.addEventListener('input', (e) => {
             const val = trLower(e.target.value);
+            let shown = 0;
             items.forEach((item, i) => {
-                item.style.display = searchIndex[i].includes(val) ? '' : 'none';
+                const match = searchIndex[i].includes(val);
+                item.style.display = match ? '' : 'none';
+                if (match) shown++;
             });
+            noResults.classList.toggle('hidden', shown > 0);
+        });
+
+        // Ana sayfadaki aramadan gelindiyse (?q=...) aramayı uygula
+        document.addEventListener('DOMContentLoaded', () => {
+            const q = new URLSearchParams(location.search).get('q');
+            if (q) {
+                searchInput.value = q;
+                searchInput.dispatchEvent(new Event('input'));
+            }
         });
     </script>
+    <script src="ui.js" defer></script>
     <script src="egg.js" defer></script>
 </body>
 </html>

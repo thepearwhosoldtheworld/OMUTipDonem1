@@ -12,7 +12,7 @@
 
   // ---------- Pencere ----------
   let sheet = null;
-  function showPoem() {
+  function showPoem(origin) {
     if (!sheet) {
       sheet = document.createElement('div');
       sheet.className = 'install-sheet egg-sheet';
@@ -31,9 +31,14 @@
       document.body.appendChild(sheet);
     }
     sheet.querySelector('.install-panel').scrollTop = 0;
-    sheet.classList.remove('hidden');
+    if (window.PiriSheet) window.PiriSheet.open(sheet, origin);
+    else sheet.classList.remove('hidden');
   }
-  function closeSheet() { if (sheet) sheet.classList.add('hidden'); }
+  function closeSheet() {
+    if (!sheet) return;
+    if (window.PiriSheet) window.PiriSheet.close(sheet);
+    else sheet.classList.add('hidden');
+  }
 
   // ---------- 1) "Armutları seviniz." yazısına 7 dokunuş ----------
   const armut = document.getElementById('armut');
@@ -43,7 +48,7 @@
       const now = Date.now();
       count = (now - last < 1500) ? count + 1 : 1;
       last = now;
-      if (count >= 7) { count = 0; showPoem(); }
+      if (count >= 7) { count = 0; showPoem(armut); }
     });
   }
 
@@ -58,7 +63,7 @@
       shownFor = '';
       if (v !== 'piriformis' && v !== 'armut') return;
       timer = setTimeout(() => {
-        if (norm(search.value) === v) { shownFor = v; showPoem(); }
+        if (norm(search.value) === v) { shownFor = v; showPoem(search); }
       }, 400);
     });
   }

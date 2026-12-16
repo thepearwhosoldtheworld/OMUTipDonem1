@@ -37,6 +37,15 @@
             <p class="subtitle">Ders kaynakları, çıkmış sorular ve not hesaplayıcı</p>
         </header>
 
+        <!-- Arama: simge dokununca genişleyip kutuya dönüşür (ui.js) -->
+        <form class="home-search" action="kaynaklar" method="get" role="search">
+            <button type="button" class="hs-toggle" aria-label="Kaynaklarda ara" aria-expanded="false">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="hs-label">Kaynaklarda ara</span>
+            </button>
+            <input type="search" name="q" class="hs-input" placeholder="Blok, ders veya kaynak ara" enterkeyhint="search" autocomplete="off" tabindex="-1" aria-label="Kaynaklarda ara">
+        </form>
+
         <main class="home-main">
             <!-- Ana kart: Kaynaklar (sitenin asıl amacı) -->
             <a href="kaynaklar.html" class="hero-card">
@@ -95,7 +104,7 @@
 
         <!-- Destek (Kreosus) -->
         <a href="https://kreosus.com/thepearwhosoldtheworld" target="_blank" rel="noopener noreferrer" class="support-link">
-            <i class="fa-solid fa-heart"></i> Bana destek ol!
+            <span class="liquid-heart" aria-hidden="true"><i class="fa-regular fa-heart lh-outline"></i><i class="fa-solid fa-heart lh-fill"></i></span> Bana destek ol!
         </a>
 
         <!-- Alt Bilgi (Footer) -->
@@ -116,6 +125,7 @@
         </div>
     </div>
 
+    <script src="ui.js" defer></script>
     <script src="install.js" defer></script>
     <script src="egg.js" defer></script>
 </body>

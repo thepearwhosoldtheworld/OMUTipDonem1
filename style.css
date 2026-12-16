@@ -630,7 +630,6 @@ h1 {
     padding: 16px;
     padding-bottom: max(16px, env(safe-area-inset-bottom));
     background: rgba(0, 0, 0, 0.6);
-    animation: appleFade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .install-panel {
@@ -915,4 +914,265 @@ h1 {
 
 .support-link:hover {
     border-color: var(--glass-border-hover);
+}
+
+/* ==========================================================
+   MİKRO ETKİLEŞİMLER (ui.js)
+   ========================================================== */
+
+/* Pencere: dokunulan yerden büyüyerek açılır, oraya küçülerek kapanır */
+.install-sheet.is-opening { animation: sheetFadeIn 0.25s ease-out both; }
+.install-sheet.is-closing { animation: sheetFadeOut 0.2s ease-in both; }
+.install-sheet.is-opening .install-panel { animation: panelIn 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.08) both; }
+.install-sheet.is-closing .install-panel { animation: panelOut 0.2s ease-in both; }
+
+@keyframes sheetFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes panelIn  { from { opacity: 0; transform: scale(0.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes panelOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.5); } }
+
+/* Ana sayfa araması: hap şeklindeki buton genişleyip kutuya dönüşür */
+.home-search {
+    position: relative;
+    width: 190px;
+    max-width: 100%;
+    height: 46px;
+    margin: -4px auto 0;
+    border-radius: 980px;
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    transition: width 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.2s;
+}
+
+.home-search.open {
+    width: 100%;
+    border-color: rgba(41, 151, 255, 0.5);
+}
+
+.hs-toggle {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    background: transparent;
+    border: none;
+    border-radius: inherit;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.hs-toggle i {
+    color: var(--text-secondary);
+    transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.2s;
+}
+
+.hs-label {
+    white-space: nowrap;
+    transition: opacity 0.15s;
+}
+
+.home-search.open .hs-toggle {
+    pointer-events: none;
+    justify-content: flex-start;
+}
+
+.home-search.open .hs-toggle i {
+    color: var(--apple-blue);
+}
+
+.home-search.open .hs-label {
+    opacity: 0;
+}
+
+.hs-input {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 42px;
+    right: 14px;
+    width: calc(100% - 56px);
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 16px; /* iOS'ta odaklanınca yakınlaştırmasın */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s 0.15s;
+}
+
+.hs-input::-webkit-search-cancel-button {
+    filter: invert(1) opacity(0.5);
+}
+
+.home-search.open .hs-input {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hesaplayıcı: basılı tutarak temizle */
+.hold-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 6px 12px;
+    border-radius: 980px;
+    border: 1px solid var(--glass-border) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    flex-shrink: 0;
+}
+
+.hold-fill {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 69, 58, 0.3);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+.hold-btn.holding .hold-fill {
+    transform: scaleX(1);
+    transition: transform 0.8s linear;
+}
+
+.hold-btn.holding {
+    color: var(--apple-red);
+}
+
+.hold-btn.done {
+    color: var(--apple-green);
+}
+
+.hold-btn.done .hold-fill {
+    background: rgba(48, 209, 88, 0.22);
+    transform: scaleX(1);
+    transition: none;
+}
+
+.hold-label {
+    position: relative;
+    white-space: nowrap;
+}
+
+/* İletişim: gönder butonu ilerleme çubuğuna dönüşür */
+.progress-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: background 0.3s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pb-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: #ffffff;
+    z-index: -1;
+    transition: width 0.12s linear;
+}
+
+/* Yazı, altındaki zemine göre kendiliğinden siyah ya da beyaz görünür */
+.pb-label {
+    color: #ffffff;
+    mix-blend-mode: difference;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-btn.sending {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    cursor: progress;
+    transform: none;
+}
+
+.progress-btn.sent {
+    background: var(--apple-green);
+}
+
+.progress-btn.sent .pb-bar {
+    opacity: 0;
+}
+
+.progress-btn.sent .pb-label,
+.progress-btn.failed .pb-label {
+    mix-blend-mode: normal;
+    color: #000000;
+}
+
+.progress-btn.failed {
+    background: var(--apple-red);
+}
+
+.progress-btn:disabled {
+    opacity: 1;
+}
+
+/* Destek: kalp sıvı gibi dolup zıplar */
+.liquid-heart {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+}
+
+.liquid-heart i {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lh-fill {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.support-link:hover .lh-fill,
+.support-link.filled .lh-fill {
+    clip-path: inset(0 0 0 0);
+}
+
+.support-link.pop .liquid-heart {
+    animation: heartPop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes heartPop {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.35); }
+    55%  { transform: scale(0.9); }
+    80%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* Kaynaklar: arama sonucu yoksa */
+.no-results {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 18px 0 6px;
+}
+
+/* Hareketi azaltmayı açanlar için animasyonlar kapalı */
+@media (prefers-reduced-motion: reduce) {
+    .install-sheet, .install-panel, .home-search, .hs-toggle i, .hs-label, .hs-input,
+    .hold-fill, .pb-bar, .progress-btn, .lh-fill, .liquid-heart {
+        animation: none !important;
+        transition: none !important;
+    }
 }

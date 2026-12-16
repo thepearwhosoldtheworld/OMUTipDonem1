@@ -73,8 +73,10 @@
                     <h2>Blok (Kurul) Sınav Notları</h2>
                     <p class="section-desc">Toplam 42 AKTS üzerinden ağırlıklı hesaplanır.</p>
                 </div>
-                <button type="button" class="text-action-btn" onclick="sifirla()">
-                    <i class="fa-solid fa-rotate-right"></i> Temizle
+                <!-- Yanlışlıkla silinmesin diye basılı tutarak temizlenir (ui.js) -->
+                <button type="button" id="clear-btn" class="text-action-btn hold-btn" aria-label="Notları temizlemek için basılı tutun">
+                    <span class="hold-fill" aria-hidden="true"></span>
+                    <span class="hold-label"><i class="hold-icon fa-solid fa-rotate-right"></i> <span class="hold-text">Temizle</span></span>
                 </button>
             </div>
 
@@ -268,5 +270,6 @@
 
     <!-- Hesaplama Motoru -->
     <script src="script.js"></script>
+    <script src="ui.js" defer></script>
 </body>
 </html>

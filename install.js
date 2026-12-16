@@ -61,12 +61,14 @@
 
   function openSheet() {
     document.getElementById('install-steps').innerHTML = stepsHtml();
-    sheet.classList.remove('hidden');
+    if (window.PiriSheet) window.PiriSheet.open(sheet, btn);
+    else sheet.classList.remove('hidden');
     sheet.querySelector('.install-close').focus();
   }
 
   function closeSheet() {
-    sheet.classList.add('hidden');
+    if (window.PiriSheet) window.PiriSheet.close(sheet);
+    else sheet.classList.add('hidden');
   }
 
   btn.addEventListener('click', async () => {
