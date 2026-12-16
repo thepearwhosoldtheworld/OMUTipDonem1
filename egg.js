@@ -2,27 +2,33 @@
 (function () {
   const norm = (s) => String(s).toLocaleLowerCase('tr').replace(/ı/g, 'i').trim();
 
-  const SIIR = [
-    ['Dalında sabırla olgunlaşır,', 'Acele etmez, telaş bilmez;', 'Komite haftası gelse bile', 'Armut bir kez olsun pes etmez.'],
-    ['Kalçanın derininde bir kas yatar,', 'Adını senden almış, ne şerefli;', 'Piriformis der kitaplar ona,', 'Armut biçimli, sessiz, temkinli.'],
-    ['Lifiyle dosttur sindirime,', 'C vitaminiyle kalkan olur;', 'Gece ders çalışan yorgun beyne', 'Bir dilim armut derman olur.'],
-    ['Elma meşhurdur, muz kibirli,', 'Portakal hep güneşte gezer;', 'Armut ise alçakgönüllü,', 'Ağacın altında seni bekler.'],
-    ['İşte bu yüzden, sevgili dostum:', 'Armutları seviniz, armutları koruyunuz.'],
-  ];
+  // Şiir Cloudflare'de durur; ilk açılışta alınır
+  let siir = null;
+  async function getPoem() {
+    if (siir) return siir;
+    const r = await fetch('/api/siir', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('siir');
+    siir = await r.json();
+    return siir;
+  }
 
   // ---------- Pencere ----------
   let sheet = null;
-  function showPoem(origin) {
+  async function showPoem(origin) {
+    let p;
+    try { p = await getPoem(); } catch (_) { return; }
     if (!sheet) {
       sheet = document.createElement('div');
       sheet.className = 'install-sheet egg-sheet';
       sheet.setAttribute('role', 'dialog');
       sheet.setAttribute('aria-modal', 'true');
       sheet.setAttribute('aria-labelledby', 'egg-title');
-      sheet.innerHTML = '<div class="install-panel"><div class="install-head"><h3 id="egg-title">Armutları Neden Sevmeliyiz?</h3>' +
+      const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      sheet.innerHTML = '<div class="install-panel"><div class="install-head"><h3 id="egg-title">' + esc(p.baslik || '') + '</h3>' +
         '<button type="button" class="install-close" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button></div>' +
         '<div class="install-steps egg-body">' +
-        SIIR.map((dortluk) => '<p class="egg-poem">' + dortluk.join('<br>') + '</p>').join('') +
+        (p.dortlukler || []).map((d) => '<p class="egg-poem">' + d.map(esc).join('<br>') + '</p>').join('') +
+        (p.imza ? '<p class="egg-poem"><em>' + esc(p.imza) + '</em></p>' : '') +
         '</div></div>';
       sheet.addEventListener('click', (e) => {
         if (e.target === sheet || e.target.closest('.install-close')) closeSheet();
