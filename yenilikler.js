@@ -10,7 +10,7 @@
     '<strong>Daha sade:</strong> Ana sayfa baştan tasarlandı. En çok kullandığınız <strong>Kaynaklar</strong> artık en üstte, gerisi altında tek listede.',
     '<strong>Ana sayfadan arama:</strong> "Kaynaklarda ara" kutusuna yazın, aradığınız kaynağa doğrudan gidin.',
     '<strong>Her telefonda:</strong> Küçük, büyük ya da katlanır, hangi telefonu kullanırsanız kullanın site sorunsuz çalışıyor.',
-    '<strong>Yeni bir gizli armut:</strong> Sitede yine bir armut saklı, bu sefer bulması çok daha zor. Bulan ilk kişiye küçük bir hediyem var. İpucu: bu sefer GitHub\'a bakmak işe yaramayacak xD',
+    '<strong>Yeni bir gizli armut:</strong> Sitede yine bir armut saklı, bu sefer bulması çok daha zor. Gizli armut bulundu, ama sürprizler bitmedi. İpucu: bu sefer GitHub\'a bakmak işe yaramayacak xD',
     'Herobrine geri eklendi.',
     'Bir hata görürseniz ya da eklenmesini istediğiniz bir kaynak varsa <a href="/iletisim">Geri Bildirim</a> sayfasından yazabilirsiniz.',
     '<strong>Armutları seviniz.</strong>',
