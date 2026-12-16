@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piriformis-v18';
+const CACHE_NAME = 'piriformis-v19';
 
 // Kurulumda önbelleğe alınan temel dosyalar (Cloudflare .html'siz adresleri kullanıyor)
 const CORE_ASSETS = [

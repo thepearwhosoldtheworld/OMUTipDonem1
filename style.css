@@ -247,6 +247,7 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 10px 12px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid transparent;
@@ -261,8 +262,26 @@ h1 {
 
 .row-info {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 2px 8px;
+    min-width: 0;
+}
+
+/* Üstte küçük satır: blok etiketi ve AKTS; altta tam genişlikte blok adı */
+.row-info .komite-badge {
+    font-size: 10px;
+}
+
+.row-info .akts-pill {
+    order: 1;
+    font-size: 9px;
+    padding: 1px 5px;
+}
+
+.row-info .komite-name {
+    order: 2;
+    flex-basis: 100%;
 }
 
 .komite-badge {
@@ -292,6 +311,7 @@ h1 {
 
 .score-input {
     width: 68px;
+    flex-shrink: 0;
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--glass-border);
     color: #ffffff;
