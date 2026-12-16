@@ -47,12 +47,14 @@
             </div>
         </header>
 
+        <main class="page-main">
+
         <!-- Hızlı Sosyal / Doğrudan İletişim Kartları -->
         <div class="contact-links-grid">
             <a href="mailto:apadktda064@gmail.com" class="contact-link-card">
                 <div class="quick-icon email-icon"><i class="fa-solid fa-envelope"></i></div>
                 <div class="quick-info">
-                    <h4>E-Posta</h4>
+                    <h2 class="quick-title">E-Posta</h2>
                     <p>Doğrudan e-posta gönderin</p>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square open-ext"></i>
@@ -61,7 +63,7 @@
             <a href="https://instagram.com/thepearwhosoldtheworld" target="_blank" rel="noopener noreferrer" class="contact-link-card">
                 <div class="quick-icon insta-icon"><i class="fa-brands fa-instagram"></i></div>
                 <div class="quick-info">
-                    <h4>Instagram / DM</h4>
+                    <h2 class="quick-title">Instagram / DM</h2>
                     <p>Hızlı iletişim ve soru</p>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square open-ext"></i>
@@ -78,6 +80,8 @@
             </div>
 
             <form action="https://formspree.io/f/xrpbybnn" method="POST" class="feedback-form" id="contact-form">
+                <!-- Botları yakalamak için gizli alan; insanlar görmez -->
+                <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
                 
                 <div class="input-group">
                     <label for="name">Adınız / Rumuz (Opsiyonel)</label>
@@ -106,6 +110,8 @@
                 </button>
             </form>
         </div>
+
+        </main>
 
         <footer class="footer">
             <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026</p>

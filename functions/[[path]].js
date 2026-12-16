@@ -55,16 +55,16 @@ function sayfa(env) {
       '<p class="subtitle">Ama bulan arkadaşım, bu linki unutma: ileride burada sana ve bulan herkese özel küçük sürprizlerim olacak.</p>'
     : '<p class="subtitle" style="margin-bottom:18px">' + esc(env.ARMUT_SORU || '') + '</p>' +
       '<form id="f" autocomplete="off">' +
-      '<div class="search-box-wrap"><input id="c" style="padding-left:16px" maxlength="120" placeholder="Cevabın" required></div>' +
+      '<div class="search-box-wrap"><input id="c" style="padding-left:16px" maxlength="120" placeholder="Cevabın" aria-label="Cevabın" required></div>' +
       '<button class="main-cta-btn" style="margin-top:12px;width:100%">Cevapla</button></form>' +
       '<p id="m" class="subtitle" style="margin-top:14px" aria-live="polite"></p>';
   return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<meta name="robots" content="noindex"><title>Armut | Piriformis</title>' +
     '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/style.css"></head>' +
-    '<body><div class="container"><header class="header"><h1>Gizli armut</h1></header>' +
+    '<body><div class="container"><header class="header"><h1>Gizli armut</h1></header><main class="page-main">' +
     '<section class="card-section">' + icerik + '</section>' +
-    '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">Portala dön</a></p></div>' +
+    '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">Portala dön</a></p></main></div>' +
     (bulundu ? '' : '<script>' +
       'const f=document.getElementById("f"),c=document.getElementById("c"),m=document.getElementById("m");' +
       'f.addEventListener("submit",async e=>{e.preventDefault();m.textContent="";' +
