@@ -286,11 +286,6 @@ h1 {
     border-radius: 6px;
 }
 
-.akts-pill.high-akts {
-    color: var(--apple-orange);
-    border-color: rgba(255, 159, 10, 0.2);
-}
-
 /* ==========================================================
    INPUT ALANLARI (Minimal Apple Glass)
    ========================================================== */
