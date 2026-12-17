@@ -46,10 +46,27 @@
     document.dispatchEvent(new CustomEvent('piri:donem', { detail: Number(no) }));
   }
 
+  // '2027-01-08' gibi bir tarihe bugünden kaç gün var (geçmişse eksi); tarih yoksa null
+  function gunFarki(tarih) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tarih || '');
+    if (!m) return null;
+    const hedef = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const bugun = new Date();
+    bugun.setHours(0, 0, 0, 0);
+    return Math.round((hedef - bugun) / 86400000);
+  }
+
+  const YENI_GUN = 7;
+
   window.PiriAyar = {
     calm: () => root.classList.contains('no-motion'),
     donem: () => Number(root.dataset.donem),
-    donemSec
+    donemSec,
+    gunFarki,
+    // Son 7 gün içinde eklendiyse "Yeni"
+    yeniMi: (tarih) => { const g = gunFarki(tarih); return g !== null && g <= 0 && g > -YENI_GUN; },
+    oku,
+    yaz
   };
 
   // ==========================================================

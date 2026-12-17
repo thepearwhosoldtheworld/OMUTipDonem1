@@ -1,12 +1,22 @@
 // Dönemlerin kaynakları: kaynaklar sayfası ve ana sayfa buradan beslenir.
 // Yeni bir blok eklemek için ilgili dönemin "bloklar" listesine bir satır yazmanız yeterli.
 // Linki henüz olmayan bir kaynakta link yerine null bırakın; sitede "Yakında" yazar.
+// eklendi: '2027-01-08' gibi bir tarih yazarsanız o blokta 7 gün boyunca "Yeni" etiketi çıkar.
+// sinavlar: ana sayfada sıradaki sınava kaç gün kaldığı gösterilir. Geçmiş tarihler kendiliğinden gizlenir.
 window.PIRI_DONEMLER = [
   {
     no: 1,
     ad: 'Dönem 1',
     altBaslik: 'Ders kaynakları, çıkmış sorular ve not hesaplayıcı',
     hesaplayici: true,
+    // ÖRNEK TARİHLER: gerçek sınav tarihleriyle değiştirip "ornek: true" kısmını silin
+    sinavlar: [
+      { ad: 'Beslenme Kurul Sınavı', tarih: '2027-01-08', ornek: true },
+      { ad: 'Enerji Kurul Sınavı', tarih: '2027-02-26', ornek: true },
+      { ad: 'Mikroçevrede Denge Kurul Sınavı', tarih: '2027-04-02', ornek: true },
+      { ad: 'Üreme Kurul Sınavı', tarih: '2027-05-07', ornek: true },
+      { ad: 'Destek ve Hareket Kurul Sınavı', tarih: '2027-06-11', ornek: true }
+    ],
     arsivler: [
       { baslik: 'Ana Google Drive', aciklama: 'Dönem 1 ortak ders arşivi', ikon: 'drive', link: 'https://drive.google.com/drive/folders/1jaAFmyPYM9ubf--rq77Wt3O_IcuoYJis' },
       { baslik: 'Toplu Öğrenci Arşivi', aciklama: "Hind Kais, Mahmoud Abdah ve Gamal Ibrahim'e katkılarından dolayı çok teşekkür ederim.", ikon: 'users', link: 'https://drive.google.com/drive/folders/16l4rqYEyTyacCxwG1jAPCQIg7DimYcNX' }
@@ -28,12 +38,15 @@ window.PIRI_DONEMLER = [
     ornek: true,
     altBaslik: 'Ders kaynakları ve çıkmış sorular',
     hesaplayici: false,
+    sinavlar: [
+      { ad: 'Örnek Blok: Dolaşım ve Solunum Sınavı', tarih: '2027-01-15', ornek: true }
+    ],
     arsivler: [
       { baslik: 'Ana Google Drive', aciklama: 'Dönem 2 ortak ders arşivi', ikon: 'drive', link: null }
     ],
     bloklar: [
-      { ad: 'Örnek Blok: Dolaşım ve Solunum', akts: 6, ara: 'kalp akciğer fizyoloji', drive: null, cikmis: null },
-      { ad: 'Örnek Blok: Sinir Sistemi', akts: 7, ara: 'nöroanatomi beyin', drive: null, cikmis: null },
+      { ad: 'Örnek Blok: Dolaşım ve Solunum', akts: 6, ara: 'kalp akciğer fizyoloji', drive: null, cikmis: null, eklendi: '2026-12-17' },
+      { ad: 'Örnek Blok: Sinir Sistemi', akts: 7, ara: 'nöroanatomi beyin', drive: null, cikmis: null, eklendi: '2026-12-17' },
       { ad: 'Örnek Blok: Sindirim ve Metabolizma', akts: 6, ara: 'gastrointestinal karaciğer', drive: null, cikmis: null },
       { ad: 'Örnek Blok: Endokrin ve Üreme', akts: 5, ara: 'hormon', drive: null, cikmis: null }
     ]
@@ -45,6 +58,9 @@ window.PIRI_DONEMLER = [
     ornek: true,
     altBaslik: 'Ders kaynakları ve çıkmış sorular',
     hesaplayici: false,
+    sinavlar: [
+      { ad: 'Örnek Blok: Enfeksiyon Hastalıkları Sınavı', tarih: '2027-01-22', ornek: true }
+    ],
     arsivler: [
       { baslik: 'Ana Google Drive', aciklama: 'Dönem 3 ortak ders arşivi', ikon: 'drive', link: null }
     ],

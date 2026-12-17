@@ -66,12 +66,23 @@
                         <i class="fa-solid fa-folder-open"></i>
                     </div>
                     <div>
-                        <h2 id="hero-title">Dönem 1 Kaynakları & Arşiv</h2>
+                        <h2><span id="hero-title">Dönem 1 Kaynakları & Arşiv</span> <span class="new-pill hidden" id="hero-new"></span></h2>
                         <p>Blok notları, çıkmış sorular ve Drive arşivleri</p>
                     </div>
                 </div>
                 <span class="hero-cta">Kaynaklara git <i class="fa-solid fa-arrow-right"></i></span>
             </a>
+
+            <!-- Sıradaki sınav: tarih girilmemişse ya da hepsi geçtiyse gizli (anasayfa.js) -->
+            <section class="exam-strip hidden" id="exam-strip" aria-label="Sıradaki sınav">
+                <span class="row-icon tint-orange"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i></span>
+                <span class="row-text">
+                    <span class="exam-label">Sıradaki sınav <span class="external-pill hidden" id="exam-ornek">Örnek tarih</span></span>
+                    <span class="row-title" id="exam-ad"></span>
+                    <span class="row-sub" id="exam-tarih"></span>
+                </span>
+                <span class="exam-count" id="exam-count"></span>
+            </section>
 
             <!-- Diğer bölümler -->
             <nav class="list-group" aria-label="Diğer bölümler">

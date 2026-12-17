@@ -1606,6 +1606,148 @@ h1 {
     outline-offset: 2px;
 }
 
+/* "Yeni" etiketi: son 7 günde eklenen kaynaklar */
+.new-pill {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    color: var(--on-status);
+    background: var(--apple-green);
+    border-radius: 6px;
+    padding: 0 6px;
+}
+
+.hero-card h2 .new-pill {
+    position: relative;
+    top: -2px;
+}
+
+/* Kaynak kartı: başlık solda, sabitleme yıldızı sağda */
+.res-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.res-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+
+.res-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pin-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    margin: -4px -4px 0 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-size: 15px;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s, transform 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.pin-btn:hover {
+    background: var(--fill-3);
+    color: var(--text-primary);
+}
+
+.pin-btn:active {
+    transform: scale(0.85);
+}
+
+.pin-btn[aria-pressed="true"] {
+    color: var(--apple-orange);
+}
+
+.resource-item.is-pinned {
+    border-color: color-mix(in srgb, var(--apple-orange) 35%, transparent);
+}
+
+/* Ana sayfa: sıradaki sınav */
+.exam-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: var(--glass-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+}
+
+.exam-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.exam-label .external-pill {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.exam-strip .row-sub {
+    white-space: normal;
+}
+
+.exam-count {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 56px;
+    text-align: center;
+}
+
+.exam-count strong {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--apple-orange);
+    font-variant-numeric: tabular-nums;
+}
+
+.exam-count .exam-today {
+    font-size: 16px;
+}
+
+.exam-count span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Hesaplayıcı: notların saklandığı bilgisi */
+.save-note {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 /* Animasyonsuz mod: Görünüm ayarından ya da telefonun "hareketi azalt"
    ayarından açılır (ayarlar.js <html>'e no-motion sınıfı ekler) */
 .no-motion *, .no-motion *::before, .no-motion *::after {

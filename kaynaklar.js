@@ -45,12 +45,47 @@
     return kart;
   }
 
-  function blokKart(b) {
-    const item = el('div', 'resource-item');
+  // Sabitlenen bloklar: dönem başına blok adları, bu cihazda saklanır
+  const SABIT_KEY = 'piri-sabit';
+  function sabitler() {
+    try { const v = JSON.parse(window.PiriAyar.oku(SABIT_KEY, '{}')); return v && typeof v === 'object' ? v : {}; }
+    catch (e) { return {}; }
+  }
+  const sabitMi = (no, ad) => (sabitler()[no] || []).includes(ad);
+  function sabitDegistir(no, ad) {
+    const v = sabitler();
+    const liste = v[no] || [];
+    v[no] = liste.includes(ad) ? liste.filter((x) => x !== ad) : liste.concat(ad);
+    window.PiriAyar.yaz(SABIT_KEY, JSON.stringify(v));
+  }
+
+  const yeniMi = (b) => window.PiriAyar.yeniMi(b.eklendi);
+
+  function blokKart(b, no) {
+    const sabit = sabitMi(no, b.ad);
+    const item = el('div', 'resource-item' + (sabit ? ' is-pinned' : ''));
     const head = el('div', 'res-head');
     const grp = el('div', 'res-title-group');
-    grp.append(el('span', 'komite-badge', 'Blok'), el('h3', null, b.ad));
-    head.append(grp, el('span', 'akts-pill', b.akts + ' AKTS'));
+    const ust = el('div', 'res-badges');
+    ust.append(el('span', 'komite-badge', 'Blok'));
+    if (yeniMi(b)) ust.append(el('span', 'new-pill', 'Yeni'));
+    grp.append(ust, el('h3', null, b.ad), el('span', 'akts-pill', b.akts + ' AKTS'));
+
+    const pin = el('button', 'pin-btn');
+    pin.type = 'button';
+    pin.setAttribute('aria-pressed', String(sabit));
+    pin.setAttribute('aria-label', (sabit ? 'Sabitlemeyi kaldır: ' : 'Üste sabitle: ') + b.ad);
+    pin.title = sabit ? 'Sabitlemeyi kaldır' : 'Üste sabitle';
+    pin.append(ikon(sabit ? 'fa-solid fa-star' : 'fa-regular fa-star'));
+    pin.addEventListener('click', () => {
+      sabitDegistir(no, b.ad);
+      ciz(no);
+      // Odak, yeri değişen kartın butonunda kalsın
+      const yeni = list.querySelector('[data-ad="' + CSS.escape(b.ad) + '"] .pin-btn');
+      if (yeni) yeni.focus();
+    });
+    head.append(grp, pin);
+    item.dataset.ad = b.ad;
     const links = el('div', 'res-links');
     links.append(linkBtn(b.drive, 'fa-brands fa-google-drive', 'Drive Klasörü'),
                  linkBtn(b.cikmis, 'fa-solid fa-file-lines', 'Çıkmış Sorular'));
@@ -58,10 +93,11 @@
     return item;
   }
 
-  // Her dönemin blokları için arama metni bir kez hazırlanır
-  const index = DONEMLER.map((d) => d.bloklar.map((b) => trLower(b.ad + ' ' + (b.ara || '') + ' ' + b.akts + ' akts')));
+  // Her dönemin blokları için arama metni bir kez hazırlanır ("yeni" yazınca yeni eklenenler çıkar)
+  const index = DONEMLER.map((d) => d.bloklar.map((b) => trLower(b.ad + ' ' + (b.ara || '') + ' ' + b.akts + ' akts' + (yeniMi(b) ? ' yeni' : ''))));
 
   let items = [];
+  let order = [];
   let donemNo = 1;
 
   function ciz(no) {
@@ -71,7 +107,11 @@
     document.title = d.ad + ' Ders Kaynakları & Arşiv | Piriformis';
     ornekNot.classList.toggle('hidden', !d.ornek);
     quick.replaceChildren(...d.arsivler.map(arsivKart));
-    items = d.bloklar.map(blokKart);
+    // Sabitlenenler önce, sonra diğerleri; her grup kendi sırasında
+    const sira = d.bloklar.map((b, i) => i);
+    sira.sort((a, b) => (sabitMi(d.no, d.bloklar[b].ad) - sabitMi(d.no, d.bloklar[a].ad)) || a - b);
+    order = sira;
+    items = sira.map((i) => blokKart(d.bloklar[i], d.no));
     list.replaceChildren(...items);
     ara();
   }
@@ -81,7 +121,7 @@
     const di = DONEMLER.findIndex((d) => d.no === donemNo);
     let shown = 0;
     items.forEach((item, i) => {
-      const match = index[di][i].includes(val);
+      const match = index[di][order[i]].includes(val);
       item.style.display = match ? '' : 'none';
       if (match) shown++;
     });

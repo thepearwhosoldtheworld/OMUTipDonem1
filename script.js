@@ -238,4 +238,47 @@ function sifirla() {
     if (finalInp) finalInp.value = '';
     const resultBox = document.getElementById('result-area');
     if (resultBox) resultBox.classList.add('hidden');
+    notlariSakla();
 }
+
+// ==========================================================
+// Girilen notlar sadece bu cihazda saklanır; sayfa yeniden açılınca geri gelir
+// ==========================================================
+const NOT_KEY = 'piri-notlar-d1';
+const saklananAlanlar = kurullar.filter(k => k.id !== 'k_uyum').map(k => k.id).concat(['mdu', 'pdo', 'final-input']);
+
+function notlariSakla() {
+    const notlar = {};
+    saklananAlanlar.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim() !== '') notlar[id] = el.value.trim();
+    });
+    try {
+        if (Object.keys(notlar).length) localStorage.setItem(NOT_KEY, JSON.stringify(notlar));
+        else localStorage.removeItem(NOT_KEY);
+    } catch (e) {}
+}
+
+function notlariYukle() {
+    let notlar = null;
+    try { notlar = JSON.parse(localStorage.getItem(NOT_KEY) || 'null'); } catch (e) {}
+    if (!notlar || typeof notlar !== 'object') return;
+    let blokVar = false;
+    let hepsiGecerli = true;
+    saklananAlanlar.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || typeof notlar[id] !== 'string') return;
+        el.value = notlar[id];
+        const n = parseFloat(notlar[id]);
+        if (isNaN(n) || n < 0 || n > 100) hepsiGecerli = false;
+        if (/^k\d$/.test(id)) blokVar = true;
+    });
+    // Kayıtlı notlar geçerliyse sonucu da hemen göster
+    if (blokVar && hepsiGecerli) hesapla();
+}
+
+saklananAlanlar.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', notlariSakla);
+});
+notlariYukle();
