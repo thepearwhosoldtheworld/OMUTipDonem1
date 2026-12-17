@@ -57,7 +57,7 @@ function page(env) {
   return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<meta name="robots" content="noindex"><title>' + esc(t.title || 'Piriformis') + '</title>' +
-    '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/style.css"></head>' +
+    '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/style.css"><meta name="theme-color" content="#000000"><script src="/ayarlar.js"></script></head>' +
     '<body><div class="container"><header class="header"><h1>' + esc(t.heading || '') + '</h1></header><main class="page-main">' +
     '<section class="card-section">' + body + '</section>' +
     '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">' + esc(t.back || 'Portala dön') + '</a></p></main></div>' +
