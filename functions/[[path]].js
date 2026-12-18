@@ -60,7 +60,7 @@ function page(env) {
     '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/style.css"><meta name="theme-color" content="#000000"><script src="/ayarlar.js"></script></head>' +
     '<body><div class="container"><header class="header"><h1>' + esc(t.heading || '') + '</h1></header><main class="page-main">' +
     '<section class="card-section">' + body + '</section>' +
-    '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">' + esc(t.back || 'Portala dön') + '</a></p></main></div>' +
+    '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">' + 'Ana Sayfaya Dön' + '</a></p></main></div>' +
     (closed ? '' : '<script>' +
       'const T=' + JSON.stringify(client).replace(/</g, '\\u003c') + ';' +
       'const f=document.getElementById("f"),c=document.getElementById("c"),m=document.getElementById("m");' +
