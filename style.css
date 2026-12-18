@@ -1885,3 +1885,78 @@ h1 {
 .kaynak-yakinda .res-link-btn {
     margin-top: 6px;
 }
+
+/* Not sayfası: paragraflar ve alıntı kartları */
+.note-card h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line-1);
+}
+
+.note-card > p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.note-card > p:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.note-card > p + p {
+    margin-top: 8px;
+}
+
+.quote-card {
+    margin: 0;
+    padding: 18px 18px 14px 52px;
+    position: relative;
+    background: var(--fill-1);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+}
+
+.quote-card + .quote-card,
+.note-card > p + .quote-card,
+.quote-card + p {
+    margin-top: 10px;
+}
+
+.quote-card::before {
+    content: "\201C";
+    position: absolute;
+    left: 16px;
+    top: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.quote-card blockquote {
+    margin: 0;
+}
+
+.quote-card blockquote p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.quote-card blockquote p + p {
+    margin-top: 6px;
+}
+
+.quote-card figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
