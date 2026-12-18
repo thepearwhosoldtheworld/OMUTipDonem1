@@ -1,17 +1,20 @@
 // Yenilikler: her sürümde bir kez gösterilen duyuru penceresi.
 // Yeni sürümde SURUM'u değiştirip metni güncellemek yeterli.
 (function () {
-  const SURUM = 'v2.0';
+  const SURUM = 'v3.0';
   const ANAHTAR = 'piriformis-yenilikler';
 
-  const BASLIK = 'Piriformis v2.0 yayında!';
+  const BASLIK = 'Piriformis v3.0 yayında!';
   const METIN = [
-    'Arkadaşlar, site yenilendi:',
-    '<strong>Daha sade:</strong> Ana sayfa baştan tasarlandı. En çok kullandığınız <strong>Kaynaklar</strong> artık en üstte, gerisi altında tek listede.',
-    '<strong>Ana sayfadan arama:</strong> "Kaynaklarda ara" kutusuna yazın, aradığınız kaynağa doğrudan gidin.',
-    '<strong>Her telefonda:</strong> Küçük, büyük ya da katlanır, hangi telefonu kullanırsanız kullanın site sorunsuz çalışıyor.',
-    '<strong>Yeni bir gizli armut:</strong> Sitede yine bir armut saklı, bu sefer bulması çok daha zor. Gizli armut bulundu, ama sürprizler bitmedi. İpucu: bu sefer GitHub\'a bakmak işe yaramayacak xD',
-    'Herobrine geri eklendi.',
+    'Arkadaşlar, site yine yenilendi:',
+    '<strong>Dönem 2 ve 3 geldi:</strong> Ana sayfanın üstünden döneminizi seçin, site o döneme göre açılsın. Dönem 2 ve 3 kaynakları yakında eklenecek.',
+    '<strong>Not hesaplayıcı üç dönemde:</strong> Notlarınızı girin; geçip geçmediğinizi, muafiyeti ve finalde kaç almanız gerektiğini görün. Notlarınız sadece telefonunuzda saklanır.',
+    '<strong>Sıradaki sınav:</strong> Ana sayfada bir sonraki sınava kaç gün kaldığı yazıyor.',
+    '<strong>Açık ve koyu tema:</strong> Ana sayfadaki <strong>Görünüm</strong> bölümünden temayı seçebilir, animasyonları kapatabilirsiniz.',
+    '<strong>Sık kullandığınız bloklar en üstte:</strong> Kaynaklarda bir bloğun yıldızına dokunun, en üste sabitlensin. Yeni eklenen kaynaklarda "Yeni" etiketi çıkıyor.',
+    '<strong>Gizlilik politikası:</strong> Sitenin hangi bilgileri topladığını her sayfanın altındaki bağlantıdan okuyabilirsiniz.',
+    'Herobrine tekrardan kaldırıldı.',
+    'Eski gizli armut hâlâ bulunmayı bekliyor.',
     'Bir hata görürseniz ya da eklenmesini istediğiniz bir kaynak varsa <a href="/iletisim">Geri Bildirim</a> sayfasından yazabilirsiniz.',
     '<strong>Armutları seviniz.</strong>',
   ];
