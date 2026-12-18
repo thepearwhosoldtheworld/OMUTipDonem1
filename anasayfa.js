@@ -10,10 +10,7 @@
   // "8 Ocak Cuma" ya da birden çok gün sürüyorsa "17–18 Haziran", "31 Mayıs – 4 Haziran"
   function tarihYazisi(s) {
     const bas = tarihOku(s.tarih);
-    if (!s.bitis) {
-      const gun = bas.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
-      return s.blok ? 'Blok bitişi: ' + gun : gun;
-    }
+    if (!s.bitis) return bas.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
     const son = tarihOku(s.bitis);
     if (bas.getMonth() === son.getMonth()) return bas.getDate() + '–' + son.getDate() + ' ' + ayAdi(son);
     return bas.getDate() + ' ' + ayAdi(bas) + ' – ' + son.getDate() + ' ' + ayAdi(son);

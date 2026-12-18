@@ -5,17 +5,14 @@
 //   eklendi: '2027-01-08' gibi bir tarih yazarsanız o blokta 7 gün boyunca "Yeni" etiketi çıkar.
 // dersler: Not hesaplayıcıdaki bloklar ve AKTS'leri (müfredat tablosu). sabit: not girilmez, bu değer kullanılır.
 //   Sosyal seçmeli, İngilizce, Türk Dili ve İnkılap Tarihi ortalamaya katılmadığı için listede yok.
-// gelisim: 'enYuksek' (son iki gelişim sınavından yüksek olan) ya da 'ortalama' (son ikisinin ortalaması).
-// sinavlar: 2026-2027 akademik takviminden. tarih: başlangıç günü, bitis: birden çok gün sürüyorsa son günü.
-//   blok: true olanlarda tarih, bloğun bitiş günüdür (blok sonu sınavı bloğun son günlerinde yapılır).
-//   Geçmiş tarihler ana sayfada kendiliğinden gizlenir.
+// sinavlar: 2026-2027 akademik takviminden; blok sonu sınavı bloğun son günü yapılır.
+//   tarih: sınav günü, bitis: birden çok gün sürüyorsa son günü. Geçmiş tarihler ana sayfada kendiliğinden gizlenir.
 window.PIRI_DONEMLER = [
   {
     no: 1,
     ad: 'Dönem 1',
     altBaslik: 'Ders kaynakları, çıkmış sorular ve not hesaplayıcı',
     hesaplayici: true,
-    gelisim: 'enYuksek',
     dersler: [
       { ad: 'Uyum Haftası', akts: 1, sabit: 100 },
       { ad: 'Hayatın Temeli', akts: 4 },
@@ -28,14 +25,14 @@ window.PIRI_DONEMLER = [
       { ad: 'Destek ve Hareket', akts: 9 }
     ],
     sinavlar: [
-      { ad: 'Hayatın Temeli Blok Sonu Sınavı', tarih: '2026-10-30', blok: true },
-      { ad: 'Yaşam Blok Sonu Sınavı', tarih: '2026-11-27', blok: true },
-      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2026-12-11', blok: true },
-      { ad: 'Beslenme Blok Sonu Sınavı', tarih: '2027-01-08', blok: true },
-      { ad: 'Enerji Blok Sonu Sınavı', tarih: '2027-02-05', blok: true },
-      { ad: 'MÇD Blok Sonu Sınavı', tarih: '2027-03-12', blok: true },
-      { ad: 'Üreme Blok Sonu Sınavı', tarih: '2027-04-09', blok: true },
-      { ad: 'Destek ve Hareket Blok Sonu Sınavı', tarih: '2027-05-28', blok: true },
+      { ad: 'Hayatın Temeli Blok Sonu Sınavı', tarih: '2026-10-30' },
+      { ad: 'Yaşam Blok Sonu Sınavı', tarih: '2026-11-27' },
+      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2026-12-11' },
+      { ad: 'Beslenme Blok Sonu Sınavı', tarih: '2027-01-08' },
+      { ad: 'Enerji Blok Sonu Sınavı', tarih: '2027-02-05' },
+      { ad: 'MÇD Blok Sonu Sınavı', tarih: '2027-03-12' },
+      { ad: 'Üreme Blok Sonu Sınavı', tarih: '2027-04-09' },
+      { ad: 'Destek ve Hareket Blok Sonu Sınavı', tarih: '2027-05-28' },
       { ad: 'Telafi ve NYKS Haftası', tarih: '2027-05-31', bitis: '2027-06-04' },
       { ad: 'Yıl Sonu Sınavı', tarih: '2027-06-17', bitis: '2027-06-18' },
       { ad: 'Bütünleme Sınavı', tarih: '2027-06-29', bitis: '2027-06-30' }
@@ -59,7 +56,6 @@ window.PIRI_DONEMLER = [
     ad: 'Dönem 2',
     altBaslik: 'Not hesaplayıcı ve sınav takvimi · Kaynaklar yakında',
     hesaplayici: true,
-    gelisim: 'ortalama',
     dersler: [
       { ad: 'Büyüme, Gelişme ve Davranış', akts: 6 },
       { ad: 'Beyin ve Duyular', akts: 7 },
@@ -71,14 +67,14 @@ window.PIRI_DONEMLER = [
       { ad: 'Biyolojik Etkenler', akts: 7 }
     ],
     sinavlar: [
-      { ad: 'Büyüme, Gelişme ve Davranış Blok Sonu Sınavı', tarih: '2026-10-09', blok: true },
-      { ad: 'Beyin ve Duyular Blok Sonu Sınavı', tarih: '2026-12-04', blok: true },
-      { ad: 'Etik ve Tıbbi Araştırma Teknikleri Blok Sonu Sınavı', tarih: '2027-01-01', blok: true },
-      { ad: 'Kan Blok Sonu Sınavı', tarih: '2027-01-22', blok: true },
-      { ad: 'Zedelenme Blok Sonu Sınavı', tarih: '2027-02-26', blok: true },
-      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2027-03-19', blok: true },
-      { ad: 'Savunma Blok Sonu Sınavı', tarih: '2027-04-09', blok: true },
-      { ad: 'Biyolojik Etkenler Blok Sonu Sınavı', tarih: '2027-05-07', blok: true },
+      { ad: 'Büyüme, Gelişme ve Davranış Blok Sonu Sınavı', tarih: '2026-10-09' },
+      { ad: 'Beyin ve Duyular Blok Sonu Sınavı', tarih: '2026-12-04' },
+      { ad: 'Etik ve Tıbbi Araştırma Teknikleri Blok Sonu Sınavı', tarih: '2026-12-31' },
+      { ad: 'Kan Blok Sonu Sınavı', tarih: '2027-01-22' },
+      { ad: 'Zedelenme Blok Sonu Sınavı', tarih: '2027-02-26' },
+      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2027-03-19' },
+      { ad: 'Savunma Blok Sonu Sınavı', tarih: '2027-04-09' },
+      { ad: 'Biyolojik Etkenler Blok Sonu Sınavı', tarih: '2027-05-07' },
       { ad: 'Telafi ve NYKS Haftası', tarih: '2027-05-10', bitis: '2027-05-14' },
       { ad: 'Yıl Sonu Sınavı', tarih: '2027-06-10', bitis: '2027-06-13' },
       { ad: 'Bütünleme Sınavı', tarih: '2027-06-26', bitis: '2027-06-30' }
@@ -92,7 +88,6 @@ window.PIRI_DONEMLER = [
     ad: 'Dönem 3',
     altBaslik: 'Not hesaplayıcı ve sınav takvimi · Kaynaklar yakında',
     hesaplayici: true,
-    gelisim: 'ortalama',
     dersler: [
       { ad: 'Tıpta Profesyonellik', akts: 2 },
       { ad: 'Gebelik ve Doğum', akts: 5 },
@@ -107,17 +102,17 @@ window.PIRI_DONEMLER = [
       { ad: 'Yaşlanma', akts: 5 }
     ],
     sinavlar: [
-      { ad: 'Tıpta Profesyonellik Blok Sonu Sınavı', tarih: '2026-09-18', blok: true },
-      { ad: 'Gebelik ve Doğum Blok Sonu Sınavı', tarih: '2026-10-09', blok: true },
-      { ad: 'Tümörler Blok Sonu Sınavı', tarih: '2026-10-30', blok: true },
-      { ad: 'Solunum ve Dolaşım Blok Sonu Sınavı', tarih: '2026-11-27', blok: true },
-      { ad: 'Travma Blok Sonu Sınavı', tarih: '2026-12-18', blok: true },
-      { ad: 'Enfeksiyon Blok Sonu Sınavı', tarih: '2027-01-15', blok: true },
-      { ad: 'Endokrin Blok Sonu Sınavı', tarih: '2027-02-26', blok: true },
-      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2027-03-19', blok: true },
-      { ad: 'Sindirim Sistemi Blok Sonu Sınavı', tarih: '2027-04-09', blok: true },
-      { ad: 'Nöro-Psikiyatriye Giriş Blok Sonu Sınavı', tarih: '2027-04-30', blok: true },
-      { ad: 'Yaşlanma Blok Sonu Sınavı', tarih: '2027-05-21', blok: true },
+      { ad: 'Tıpta Profesyonellik Blok Sonu Sınavı', tarih: '2026-09-18' },
+      { ad: 'Gebelik ve Doğum Blok Sonu Sınavı', tarih: '2026-10-09' },
+      { ad: 'Tümörler Blok Sonu Sınavı', tarih: '2026-10-30' },
+      { ad: 'Solunum ve Dolaşım Blok Sonu Sınavı', tarih: '2026-11-27' },
+      { ad: 'Travma Blok Sonu Sınavı', tarih: '2026-12-18' },
+      { ad: 'Enfeksiyon Blok Sonu Sınavı', tarih: '2027-01-15' },
+      { ad: 'Endokrin Blok Sonu Sınavı', tarih: '2027-02-26' },
+      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2027-03-19' },
+      { ad: 'Sindirim Sistemi Blok Sonu Sınavı', tarih: '2027-04-09' },
+      { ad: 'Nöro-Psikiyatriye Giriş Blok Sonu Sınavı', tarih: '2027-04-30' },
+      { ad: 'Yaşlanma Blok Sonu Sınavı', tarih: '2027-05-21' },
       { ad: 'Telafi ve NYKS Haftası', tarih: '2027-05-24', bitis: '2027-05-28' },
       { ad: 'Yıl Sonu Sınavı', tarih: '2027-06-10', bitis: '2027-06-11' },
       { ad: 'Bütünleme Sınavı', tarih: '2027-06-22', bitis: '2027-06-23' }

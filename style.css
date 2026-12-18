@@ -1824,22 +1824,9 @@ h1 {
     display: none !important;
 }
 
-/* Hesaplayıcı: gelişim sınavları, yıl sonu sınavı ve ipuçları */
-.gelisim-card,
+/* Hesaplayıcı: yıl sonu sınavı ve ipuçları */
 .final-card {
     margin-top: 10px;
-}
-
-.gelisim-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--text-secondary);
-}
-
-.gelisim-card .grid-two {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
 }
 
 .input-hint {

@@ -1,13 +1,11 @@
 // OMÜ Tıp Dönem 1-2-3 not hesaplayıcı
-// Kaynak: Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi (R3, Şubat 2026), Madde 22, 23 ve 26.
 // Bloklar ve AKTS'ler donemler.js'teki "dersler" listesinden gelir.
 //
-// Yıl sonu başarı puanı (Tablo 2):
-//   Blok başarı puanı × 0.50 + Yıl sonu sınavı × 0.25 + PDÖ × 0.10 + MDU × 0.10 + Gelişim × 0.05
+// Yıl sonu başarı puanı (gelişim sınavı yapılmadığı için kalan %95, 100/95 ile ölçeklenir):
+//   [Blok başarı puanı × 0.50 + Yıl sonu sınavı × 0.25 + PDÖ × 0.10 + MDU × 0.10] × 100/95
 // Blok başarı puanı 80 ve üzerindeyse (dilekçeyle) yıl sonu sınavından muaf olunur:
-//   Blok başarı puanı × 0.75 + PDÖ × 0.10 + MDU × 0.10 + Gelişim × 0.05
+//   [Blok başarı puanı × 0.75 + PDÖ × 0.10 + MDU × 0.10] × 100/95
 // Geçmek için yıl sonu başarı puanı en az 69.50 (nihai 70), yıl sonu sınavı en az 49.50 olmalı.
-// Gelişim: Dönem 1'de son iki sınavdan yüksek olan, Dönem 2 ve 3'te son ikisinin ortalaması.
 
 const KURAL = {
     muafiyet: 80,
@@ -18,7 +16,7 @@ const KURAL = {
     sinav: 0.25,
     pdo: 0.1,
     mdu: 0.1,
-    gelisim: 0.05
+    olcek: 100 / 95
 };
 
 // Tablo 1: Öğrenci başarı göstergesi (nihai puana göre)
@@ -32,26 +30,25 @@ const f2 = (x) => r2(x).toFixed(2);
 const harfNotu = (nihai) => HARF.find((h) => nihai >= h[0]);
 
 // Saf hesap: girişlerden sonucu üretir (DOM'a dokunmaz)
-// girdi: { bloklar: [{akts, not}], mdu, pdo, gelisimler: [..], gelisimTuru, sinav }
+// girdi: { bloklar: [{akts, not}], mdu, pdo, sinav }
 function yilSonuHesapla(girdi) {
     let toplam = 0, akts = 0;
     girdi.bloklar.forEach((b) => { toplam += b.not * b.akts; akts += b.akts; });
-    const bbp = r2(toplam / akts);
+    // Hesap yuvarlamadan yapılır; barajlar ekranda görünen iki basamaklı değerle karşılaştırılır
+    const bbp = toplam / akts;
 
-    const gel = girdi.gelisimler;
-    const gelisim = gel.length === 0 ? 0
-        : girdi.gelisimTuru === 'enYuksek' ? Math.max(...gel)
-        : gel.reduce((s, x) => s + x, 0) / gel.length;
-
-    const diger = girdi.pdo * KURAL.pdo + girdi.mdu * KURAL.mdu + gelisim * KURAL.gelisim;
-    const muafYbp = r2(bbp * KURAL.blokMuaf + diger);
+    const diger = girdi.pdo * KURAL.pdo + girdi.mdu * KURAL.mdu;
+    const muafHam = bbp * KURAL.blokMuaf + diger;
+    const muafYbp = r2(muafHam * KURAL.olcek);
     const taban = bbp * KURAL.blok + diger;
-    const gereken = Math.max(KURAL.sinavBaraji, Math.ceil(((KURAL.gecme - taban) / KURAL.sinav) * 100 - 1e-9) / 100);
-    const ybp = girdi.sinav === null ? null : r2(taban + girdi.sinav * KURAL.sinav);
+    // (taban + sınav × 0.25) × 100/95 ≥ 69.50 için gereken en düşük sınav notu (yukarı yuvarlanır)
+    const gereken = Math.max(KURAL.sinavBaraji, Math.ceil(((KURAL.gecme / KURAL.olcek - taban) / KURAL.sinav) * 100 - 1e-9) / 100);
+    const ham = girdi.sinav === null ? null : taban + girdi.sinav * KURAL.sinav;
+    const ybp = ham === null ? null : r2(ham * KURAL.olcek);
 
     return {
-        bbp, gelisim, diger, muafYbp, gereken, ybp,
-        muafHakki: bbp >= KURAL.muafiyet,
+        bbp, diger, taban, muafHam, muafYbp, gereken, ham, ybp,
+        muafHakki: r2(bbp) >= KURAL.muafiyet,
         muafGecer: muafYbp >= KURAL.gecme,
         sinavGecti: girdi.sinav !== null && girdi.sinav >= KURAL.sinavBaraji,
         ybpGecti: ybp !== null && ybp >= KURAL.gecme
@@ -117,9 +114,6 @@ function satirlariCiz() {
     $('akts-toplam').textContent = 'Toplam ' + toplamAkts + ' AKTS üzerinden ağırlıklı hesaplanır.';
     $('calc-baslik').textContent = donem.ad + ' Not Hesaplayıcı';
     document.title = donem.ad + ' Not Hesaplayıcı | Piriformis';
-    $('gelisim-not').textContent = donem.gelisim === 'enYuksek'
-        ? 'Son iki gelişim sınavından yüksek olan alınır.'
-        : 'Son iki gelişim sınavının ortalaması alınır.';
 }
 
 function sonucGoster(durum, baslik, metin) {
@@ -164,10 +158,8 @@ function hesapla() {
 
     let mdu = notOku('mdu');
     let pdo = notOku('pdo');
-    const g1 = notOku('gelisim1');
-    const g2 = notOku('gelisim2');
     const sinav = notOku('final-input');
-    [['MDU', mdu], ['PDÖ', pdo], ['1. Gelişim', g1], ['2. Gelişim', g2], ['Yıl Sonu Sınavı', sinav]]
+    [['MDU', mdu], ['PDÖ', pdo], ['Yıl Sonu Sınavı', sinav]]
         .forEach(([ad, v]) => { if (Number.isNaN(v)) hatali.push(ad); });
 
     if (hatali.length) {
@@ -181,31 +173,25 @@ function hesapla() {
     }
     if (mdu === null) mdu = 100;
     if (pdo === null) pdo = 100;
-    const gelisimler = [g1, g2].filter((v) => v !== null);
 
-    const s = yilSonuHesapla({ bloklar, mdu, pdo, gelisimler, gelisimTuru: donem.gelisim, sinav });
+    const s = yilSonuHesapla({ bloklar, mdu, pdo, sinav });
 
     $('result-area').classList.remove('hidden');
     metrik('res-blok-ort', f2(s.bbp));
 
     const notlar = [];
     if (girilmeyen > 0) notlar.push(girilmeyen + ' blok notu girilmedi. Sonuç sadece girilen bloklara göre hesaplanmış bir tahmindir.');
-    if (gelisimler.length === 0) notlar.push('Gelişim sınavı notu girilmediği için 0 kabul edildi. Girdiğinizde yıl sonu puanınız en fazla 5 puan artar.');
-
-    const gelisimAciklama = gelisimler.length === 0 ? 'girilmedi'
-        : gelisimler.length === 1 ? 'Not: ' + gelisimler[0]
-        : (donem.gelisim === 'enYuksek' ? 'Yüksek olan: ' : 'Ortalama: ') + f2(s.gelisim);
     const satir = (ad, oran, aciklama, deger) => '• ' + ad + ' (%' + oran + (aciklama ? ' · ' + aciklama : '') + '): ' + f2(deger);
     const ortakSatirlar = [
         satir('PDÖ', 10, 'Not: ' + pdo, pdo * KURAL.pdo),
         satir('MDU', 10, 'Not: ' + mdu, mdu * KURAL.mdu),
-        satir('Gelişim', 5, gelisimAciklama, s.gelisim * KURAL.gelisim)
+        '• Ölçekleme çarpanı: 100 / 95'
     ];
 
     let baslik, satirlar, sonSatir;
 
-    if (sinav === null && s.muafHakki) {
-        // Muafiyet: yıl sonu sınavına girmeden
+    if (s.muafHakki && (s.muafGecer || sinav === null)) {
+        // Muafiyet: blok başarı puanı 80 ve üzerinde, yıl sonu sınavına girmeden
         if (s.muafGecer) {
             const renk = sonucGoster('success', 'Yıl Sonu Sınavından Muaf Olabilirsiniz', 'Blok başarı puanınız 80.00 ve üzerinde. Muafiyet, öğrenci işlerine dilekçe verilerek istenir.');
             metrik('res-gereken-final', 'Muaf', renk);
@@ -218,7 +204,8 @@ function hesapla() {
         nihaiYaz(s.muafYbp, s.muafGecer);
         baslik = 'Muafiyetle Yıl Sonu Başarı Puanı:';
         satirlar = [satir('Blok başarı puanı', 75, null, s.bbp * KURAL.blokMuaf)].concat(ortakSatirlar);
-        sonSatir = 'Yıl sonu başarı puanınız: ' + f2(s.muafYbp);
+        sonSatir = 'Yıl sonu başarı puanınız: [' + f2(s.muafHam) + '] × (100/95) = ' + f2(s.muafYbp);
+        if (sinav !== null) notlar.push('Muaf olduğunuz için yazdığınız final notu hesaba katılmadı. Muafiyet istemeyip sınava girseydiniz yıl sonu puanınız ' + f2(s.ybp) + ' olurdu.');
     } else if (sinav !== null) {
         // Yıl sonu (ya da bütünleme) sınavı notu girilmiş
         if (s.sinavGecti && s.ybpGecti) {
@@ -235,8 +222,7 @@ function hesapla() {
         nihaiYaz(s.ybp, s.sinavGecti && s.ybpGecti);
         baslik = 'Yıl Sonu Başarı Puanı Dökümü:';
         satirlar = [satir('Blok başarı puanı', 50, null, s.bbp * KURAL.blok), satir('Yıl sonu sınavı', 25, 'Not: ' + sinav, sinav * KURAL.sinav)].concat(ortakSatirlar);
-        sonSatir = 'Yıl sonu başarı puanınız: ' + f2(s.ybp);
-        if (s.muafHakki) notlar.push('Blok başarı puanınız 80.00 ve üzerinde. Muafiyet isteseydiniz yıl sonu puanınız ' + f2(s.muafYbp) + ' olurdu.');
+        sonSatir = 'Yıl sonu başarı puanınız: [' + f2(s.ham) + '] × (100/95) = ' + f2(s.ybp);
     } else {
         // Sınava girilecek: gereken not
         if (s.gereken > 100) {
@@ -247,13 +233,13 @@ function hesapla() {
         } else {
             const renk = sonucGoster('info', 'Yıl Sonu Sınavına Girmeniz Gerekiyor', 'Blok başarı puanınız 80.00 altında olduğu için muafiyet hakkınız yok. Geçmek için sınavda en az ' + s.gereken.toFixed(2) + ' almalısınız.');
             metrik('res-gereken-final', s.gereken.toFixed(2), renk);
-            const tahmini = r2(s.bbp * KURAL.blok + s.diger + s.gereken * KURAL.sinav);
+            const tahmini = r2((s.taban + s.gereken * KURAL.sinav) * KURAL.olcek);
             metrik('res-yil-sonu', f2(tahmini), renk);
             nihaiYaz(tahmini, true);
         }
         baslik = 'Yıl Sonu Sınavıyla Geçme Hesabı:';
         satirlar = [satir('Blok başarı puanı', 50, null, s.bbp * KURAL.blok)].concat(ortakSatirlar);
-        sonSatir = 'Sınav hariç toplam: ' + f2(s.bbp * KURAL.blok + s.diger) + ' · Sınavın katkısı: %25 · Sınav barajı: 49.50';
+        sonSatir = 'Formül: [(Blok × 0.50) + (Final × 0.25) + (PDÖ × 0.10) + (MDU × 0.10)] × (100/95) ≥ 69.50 · Final barajı: 49.50';
     }
 
     const aciklama = $('res-explainer');
@@ -273,7 +259,7 @@ function sifirla() {
         const inp = $(kutuId(i));
         if (inp && d.sabit === undefined) inp.value = '';
     });
-    ['gelisim1', 'gelisim2', 'final-input'].forEach((id) => { $(id).value = ''; });
+    $('final-input').value = '';
     $('result-area').classList.add('hidden');
     notlariSakla();
 }
@@ -281,7 +267,7 @@ function sifirla() {
 // ==========================================================
 // Girilen notlar sadece bu cihazda, dönem başına saklanır
 // ==========================================================
-const DIGER_ALANLAR = ['mdu', 'pdo', 'gelisim1', 'gelisim2', 'final-input'];
+const DIGER_ALANLAR = ['mdu', 'pdo', 'final-input'];
 const notKey = () => 'piri-notlar-d' + donem.no;
 
 function notlariSakla() {
@@ -307,7 +293,7 @@ function notlariYukle() {
     // MDU ve PDÖ varsayılan 100, diğerleri boş
     $('mdu').value = '100';
     $('pdo').value = '100';
-    ['gelisim1', 'gelisim2', 'final-input'].forEach((id) => { $(id).value = ''; });
+    $('final-input').value = '';
     $('result-area').classList.add('hidden');
     if (!kayit || typeof kayit !== 'object') return;
 
