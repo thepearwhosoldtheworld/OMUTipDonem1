@@ -11,6 +11,7 @@
     <!-- PWA / Ana Ekrana Ekleme Desteği -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#000000">
+    <script src="ayarlar.js"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Piriformis">
@@ -31,9 +32,9 @@
         <header class="calc-header">
             <div class="nav-bar">
                 <a href="index.html" class="back-link">
-                    <i class="fa-solid fa-chevron-left"></i> Portala Dön
+                    <i class="fa-solid fa-chevron-left"></i> Ana Sayfaya Dön
                 </a>
-                <span class="system-tag"><i class="fa-solid fa-envelope-open-text"></i> Geri Bildirim</span>
+                <span class="nav-actions"><span class="system-tag"><i class="fa-solid fa-envelope-open-text"></i> Geri Bildirim</span> <button type="button" class="icon-btn" data-ayar aria-label="Görünüm ayarları"><i class="fa-solid fa-circle-half-stroke"></i></button></span>
             </div>
             
             <div class="header-intro">
@@ -109,13 +110,14 @@
                     <span class="pb-label" aria-live="polite"><i class="pb-icon fa-solid fa-paper-plane"></i> <span class="pb-text">Gönder</span></span>
                 </button>
             </form>
+            <p class="form-privacy"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> E-posta adresiniz istenmez. Mesajınız Formspree aracılığıyla iletilir; ayrıntılar <a href="gizlilik.html">Gizlilik Politikası</a>'nda.</p>
         </div>
 
         </main>
 
         <footer class="footer">
-            <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026</p>
-            <p class="disclaimer">Portal öğrenci inisiyatifi ile geliştirilmekte ve güncellenmektedir.</p>
+            <p><strong>Piriformis</strong> • 2026</p>
+            <p class="disclaimer">Portal öğrenci inisiyatifi ile geliştirilmekte ve güncellenmektedir. <a href="gizlilik.html" class="footer-link">Gizlilik Politikası</a></p>
         </footer>
     </div>
 

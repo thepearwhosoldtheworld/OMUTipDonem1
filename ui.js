@@ -1,7 +1,8 @@
 // Mikro etkileşimler: her biri yalnızca kendi öğesi sayfada varsa çalışır.
 (function () {
+  // Animasyonsuz mod: Görünüm ayarı ya da telefonun "hareketi azalt" ayarı (ayarlar.js)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const calm = () => reduceMotion.matches;
+  const calm = () => (window.PiriAyar ? window.PiriAyar.calm() : reduceMotion.matches);
 
   // ==========================================================
   // Pencere: dokunulan yerden büyüyerek açılır (origin-aware)

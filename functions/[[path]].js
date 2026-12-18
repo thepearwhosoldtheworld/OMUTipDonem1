@@ -43,7 +43,58 @@ async function counter(request, origin) {
   };
 }
 
+// Düz metin içerik: "# başlık", "## bölüm", "> alıntı", alıntıdan sonra "- kimden", diğer satırlar paragraf
+function blocks(text) {
+  const out = { title: '', intro: [], sections: [] };
+  let cur = null;
+  let last = null;
+  for (const raw of String(text || '').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) { last = null; continue; }
+    if (line.startsWith('## ')) { cur = { title: line.slice(3).trim(), items: [] }; out.sections.push(cur); last = null; continue; }
+    if (line.startsWith('# ')) { out.title = line.slice(2).trim(); last = null; continue; }
+    const list = cur ? cur.items : out.intro;
+    if (line.startsWith('>')) {
+      const t = line.replace(/^>\s?/, '');
+      if (last && !last.by) last.lines.push(t);
+      else { last = { lines: [t], by: '' }; list.push(last); }
+      continue;
+    }
+    if (last && !last.by && /^[-–—]\s*\S/.test(line)) { last.by = line.replace(/^[-–—]\s*/, ''); last = null; continue; }
+    last = null;
+    list.push({ text: line });
+  }
+  return out;
+}
+
+function item(it) {
+  if (!it.lines) return '<p>' + esc(it.text) + '</p>';
+  return '<figure class="quote-card"><blockquote>' + it.lines.map((l) => '<p>' + esc(l) + '</p>').join('') + '</blockquote>' +
+    (it.by ? '<figcaption>— ' + esc(it.by) + '</figcaption>' : '') + '</figure>';
+}
+
+function shell(t, heading, main, script) {
+  return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+    '<meta name="robots" content="noindex"><title>' + esc(t.title || 'Piriformis') + '</title>' +
+    '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/style.css"><meta name="theme-color" content="#000000"><script src="/ayarlar.js"></script></head>' +
+    '<body><div class="container"><header class="header"><h1>' + esc(heading) + '</h1></header><main class="page-main">' +
+    main +
+    '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">Ana Sayfaya Dön</a></p></main></div>' +
+    (script || '') + '</body></html>';
+}
+
+function notesPage(env) {
+  const t = parse(env.FORM_TEXTS);
+  const n = blocks(env.PAGE_NOTES);
+  const card = (inner) => '<section class="card-section note-card">' + inner + '</section>';
+  const main = (n.intro.length ? card(n.intro.map(item).join('')) : '') +
+    n.sections.map((s) => card('<h2>' + esc(s.title) + '</h2>' + s.items.map(item).join(''))).join('');
+  return shell(t, n.title || t.heading || '', main);
+}
+
 function page(env) {
+  if (env.PAGE_NOTES) return notesPage(env);
   const t = parse(env.FORM_TEXTS);
   const closed = env.FORM_CLOSED === '1';
   const body = closed
@@ -54,14 +105,8 @@ function page(env) {
       '<button class="main-cta-btn" style="margin-top:12px;width:100%">' + esc(t.button || 'OK') + '</button></form>' +
       '<p id="m" class="subtitle" style="margin-top:14px" aria-live="polite"></p>';
   const client = { closed: t.closed || '', success: t.success || '', wrong: t.wrong || '', busy: t.busy || '', offline: t.offline || '' };
-  return '<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">' +
-    '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
-    '<meta name="robots" content="noindex"><title>' + esc(t.title || 'Piriformis') + '</title>' +
-    '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/style.css"></head>' +
-    '<body><div class="container"><header class="header"><h1>' + esc(t.heading || '') + '</h1></header><main class="page-main">' +
-    '<section class="card-section">' + body + '</section>' +
-    '<p style="text-align:center;margin-top:24px"><a href="/" class="support-link">' + esc(t.back || 'Portala dön') + '</a></p></main></div>' +
-    (closed ? '' : '<script>' +
+  return shell(t, t.heading || '', '<section class="card-section">' + body + '</section>',
+    closed ? '' : '<script>' +
       'const T=' + JSON.stringify(client).replace(/</g, '\\u003c') + ';' +
       'const f=document.getElementById("f"),c=document.getElementById("c"),m=document.getElementById("m");' +
       'f.addEventListener("submit",async e=>{e.preventDefault();m.textContent="";' +
@@ -72,8 +117,7 @@ function page(env) {
       'if(!d.ok){m.textContent=T.wrong;return}' +
       'f.remove();m.innerHTML=T.success;const k=document.getElementById("k");if(k)k.textContent=d.text' +
       '}catch(_){m.textContent=T.offline}});' +
-      '</script>') +
-    '</body></html>';
+      '</script>');
 }
 
 export async function onRequest(context) {
@@ -97,7 +141,7 @@ export async function onRequest(context) {
 
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
 
-  if (env.FORM_CLOSED === '1') return json({ closed: true });
+  if (env.FORM_CLOSED === '1' || env.PAGE_NOTES) return json({ closed: true });
 
   const limit = await counter(request, url.origin);
   if (limit.over) return json({}, 429);

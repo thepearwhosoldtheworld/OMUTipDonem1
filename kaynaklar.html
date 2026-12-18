@@ -11,6 +11,7 @@
     <!-- PWA / Ana Ekrana Ekleme Desteği -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#000000">
+    <script src="ayarlar.js"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Piriformis">
@@ -31,9 +32,9 @@
         <header class="calc-header">
             <div class="nav-bar">
                 <a href="index.html" class="back-link">
-                    <i class="fa-solid fa-chevron-left"></i> Portala Dön
+                    <i class="fa-solid fa-chevron-left"></i> Ana Sayfaya Dön
                 </a>
-                <span class="system-tag"><i class="fa-solid fa-folder-open"></i> Güncel Arşiv</span>
+                <button type="button" class="icon-btn" data-ayar aria-label="Görünüm ayarları"><i class="fa-solid fa-circle-half-stroke"></i></button>
             </div>
             
             <div class="header-intro">
@@ -41,13 +42,21 @@
                     <i class="fa-solid fa-box-archive"></i>
                 </div>
                 <div>
-                    <h1>Dönem 1 Kaynak & Arşiv</h1>
+                    <h1 id="kaynak-baslik">Dönem 1 Kaynak & Arşiv</h1>
                     <p>Kaynaklar düzenli olarak güncellenmektedir.</p>
                 </div>
             </div>
         </header>
 
         <main class="page-main">
+
+        <!-- Dönem seçici (ayarlar.js) -->
+        <div class="seg donem-seg" role="radiogroup" aria-label="Dönem seçimi">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" role="radio" data-value="1">Dönem 1</button>
+            <button type="button" role="radio" data-value="2">Dönem 2</button>
+            <button type="button" role="radio" data-value="3">Dönem 3</button>
+        </div>
 
         <!-- Arama Kutusu -->
         <div class="search-box-wrap">
@@ -56,24 +65,8 @@
         </div>
 
         <!-- Hızlı Genel Bağlantılar (Ana Arşivler) -->
-        <div class="quick-links-grid">
-            <a href="https://drive.google.com/drive/folders/1jaAFmyPYM9ubf--rq77Wt3O_IcuoYJis" target="_blank" rel="noopener noreferrer" class="quick-link-card">
-                <div class="quick-icon"><i class="fa-brands fa-google-drive"></i></div>
-                <div class="quick-info">
-                    <h2 class="quick-title">Ana Google Drive</h2>
-                    <p>Dönem 1 ortak ders arşivi</p>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square open-ext"></i>
-            </a>
-
-            <a href="https://drive.google.com/drive/folders/16l4rqYEyTyacCxwG1jAPCQIg7DimYcNX" target="_blank" rel="noopener noreferrer" class="quick-link-card">
-                <div class="quick-icon cikmis-icon"><i class="fa-solid fa-users"></i></div>
-                <div class="quick-info">
-                    <h2 class="quick-title">Toplu Öğrenci Arşivi</h2>
-                    <p>Hind Kais, Mahmoud Abdah ve Gamal Ibrahim'e katkılarından dolayı çok teşekkür ederim.</p>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square open-ext"></i>
-            </a>
+        <div class="quick-links-grid" id="quick-links">
+            <noscript><a href="https://drive.google.com/drive/folders/1jaAFmyPYM9ubf--rq77Wt3O_IcuoYJis" class="quick-link-card">Ana Google Drive</a></noscript>
         </div>
 
         <!-- Komitelere Özel Kaynak Kartları -->
@@ -87,155 +80,20 @@
 
             <p id="no-results" class="no-results hidden">Sonuç bulunamadı. Başka bir kelime deneyin.</p>
 
-            <div class="resource-cards-list" id="resource-list">
-
-                <!-- Hayatın Temeli -->
-                <div class="resource-item" data-title="hayatın temeli kurul tıbbi biyoloji genetik biyokimya">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Hayatın Temeli</h3>
-                        </div>
-                        <span class="akts-pill">4 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1o6pY8p78IpskVlpf3EJpmpCfnajtCi8g" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/180MbadQBf-7m8i85EMmMBd1Z9gUPefOa" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-                <!-- Yaşam -->
-                <div class="resource-item" data-title="yaşam kurul histoloji hücre">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Yaşam</h3>
-                        </div>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1t-X1fiuaBNqS4kqzlt_xufNWQWdomals" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/1lqVciygOh7RDMy924_y9hoU6i7hgnVX2" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-                <!-- Beslenme -->
-                <div class="resource-item" data-title="beslenme kurul biyokimya sindirim">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Beslenme</h3>
-                        </div>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1LyR63WxvYUq-D46qLZGAmkOH1FVXkf8E" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/143o17xpcl-wjaT7n-9SVaSBTn48eES6D" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-                <!-- Enerji -->
-                <div class="resource-item" data-title="enerji kurul metabolizma biyofizik">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Enerji</h3>
-                        </div>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1m0VTJsSQN8pPdkwG9APxSZdlI3FkgIwR" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/1EYN-ejCpQ5E2GuRT8gIfr_edzCTQ6JA-" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-                <!-- Multiçevrede Denge (MÇD) -->
-                <div class="resource-item" data-title="mikroçevrede denge mçd kurul fizyoloji">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Mikroçevrede Denge (MÇD)</h3>
-                        </div>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1Zm8gVXfIF5WmHncQszZObN4z-OoezSzZ" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/1d3OdO1jjV-_xcUcHU8RCoboK9wv1CdT7" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-                <!-- Üreme -->
-                <div class="resource-item" data-title="üreme kurul embriyoloji">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Üreme</h3>
-                        </div>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1Ty4NfHJmciSNQgGDEa42jUPRTB9S8pF6" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/1sugGf7ghEDP3iBCxavnsG9kzWWOxZ78F" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-                <!-- Destek ve Hareket -->
-                <div class="resource-item" data-title="destek ve hareket kurul anatomi kemik kas eklem">
-                    <div class="res-head">
-                        <div class="res-title-group">
-                            <span class="komite-badge">Blok</span>
-                            <h3>Destek ve Hareket</h3>
-                        </div>
-                        <span class="akts-pill">9 AKTS</span>
-                    </div>
-                    <div class="res-links">
-                        <a href="https://drive.google.com/drive/folders/1cPvZNNRmslAW_b2_A3fZpOnB7teAD0gX" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-brands fa-google-drive"></i> Drive Klasörü</a>
-                        <a href="https://drive.google.com/drive/folders/1jjl3BL2b6LhDKzZDm0eYkuH8hqrutJCS" target="_blank" rel="noopener noreferrer" class="res-link-btn"><i class="fa-solid fa-file-lines"></i> Çıkmış Sorular</a>
-                    </div>
-                </div>
-
-            </div>
+            <div class="resource-cards-list" id="resource-list"></div>
         </div>
 
         </main>
 
         <footer class="footer">
-            <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026</p>
+            <p><strong>Piriformis</strong> • 2026</p>
             <p class="disclaimer">Drive linkleri dönem temsilcilisi ve öğrenci paylaşımlarıyla güncellenmektedir.</p>
-            <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir.</p>
+            <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir. <a href="gizlilik.html" class="footer-link">Gizlilik Politikası</a></p>
         </footer>
     </div>
 
-    <!-- Hızlı Arama Scripti -->
-    <script>
-        const searchInput = document.getElementById('archive-search');
-        const items = Array.from(document.querySelectorAll('.resource-item'));
-        // Türkçe harfler (İ/I, Ç, Ş...) için yerel küçültme; metin bir kez hazırlanır
-        const trLower = (str) => str.toLocaleLowerCase('tr').trim();
-        const searchIndex = items.map(item => trLower(item.getAttribute('data-title') + ' ' + item.textContent));
-
-        const noResults = document.getElementById('no-results');
-
-        searchInput.addEventListener('input', (e) => {
-            const val = trLower(e.target.value);
-            let shown = 0;
-            items.forEach((item, i) => {
-                const match = searchIndex[i].includes(val);
-                item.style.display = match ? '' : 'none';
-                if (match) shown++;
-            });
-            noResults.classList.toggle('hidden', shown > 0);
-        });
-
-        // Ana sayfadaki aramadan gelindiyse (?q=...) aramayı uygula
-        document.addEventListener('DOMContentLoaded', () => {
-            const q = new URLSearchParams(location.search).get('q');
-            if (q) {
-                searchInput.value = q;
-                searchInput.dispatchEvent(new Event('input'));
-            }
-        });
-    </script>
+    <script src="donemler.js"></script>
+    <script src="kaynaklar.js"></script>
     <script src="ui.js" defer></script>
     <script src="egg.js" defer></script>
     <script src="yenilikler.js" defer></script>

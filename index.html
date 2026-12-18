@@ -12,6 +12,7 @@
    <!-- PWA / Ana Ekrana Ekleme Desteği -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#000000">
+    <script src="ayarlar.js"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Piriformis">
@@ -33,11 +34,20 @@
             <div class="logo-badge">
                 <i class="fa-solid fa-stethoscope"></i>
             </div>
-            <h1>OMÜ Tıp Dönem 1 Portalı</h1>
-            <p class="subtitle">Ders kaynakları, çıkmış sorular ve not hesaplayıcı</p>
+            <h1>Piriformis</h1>
+            <p class="subtitle" id="home-sub">Ders kaynakları, çıkmış sorular ve not hesaplayıcı</p>
         </header>
 
         <main class="page-main">
+
+        <!-- Dönem seçici: seçim telefonda hatırlanır (ayarlar.js) -->
+        <div class="seg donem-seg home-seg" role="radiogroup" aria-label="Dönem seçimi">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" role="radio" data-value="1">Dönem 1</button>
+            <button type="button" role="radio" data-value="2">Dönem 2</button>
+            <button type="button" role="radio" data-value="3">Dönem 3</button>
+        </div>
+
 
         <!-- Arama: simge dokununca genişleyip kutuya dönüşür (ui.js) -->
         <form class="home-search" action="kaynaklar" method="get" role="search">
@@ -56,20 +66,31 @@
                         <i class="fa-solid fa-folder-open"></i>
                     </div>
                     <div>
-                        <h2>Ders Kaynakları & Arşiv</h2>
-                        <p>Blok notları, çıkmış sorular ve Drive arşivleri</p>
+                        <h2><span id="hero-title">Dönem 1 Kaynakları & Arşiv</span> <span class="new-pill hidden" id="hero-new"></span><span class="external-pill hidden" id="hero-soon">Yakında</span></h2>
+                        <p id="hero-sub">Blok notları, çıkmış sorular ve Drive arşivleri</p>
                     </div>
                 </div>
                 <span class="hero-cta">Kaynaklara git <i class="fa-solid fa-arrow-right"></i></span>
             </a>
+
+            <!-- Sıradaki sınav: tarih girilmemişse ya da hepsi geçtiyse gizli (anasayfa.js) -->
+            <section class="exam-strip hidden" id="exam-strip" aria-label="Sıradaki sınav">
+                <span class="row-icon tint-orange"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i></span>
+                <span class="row-text">
+                    <span class="exam-label">Sıradaki sınav</span>
+                    <span class="row-title" id="exam-ad"></span>
+                    <span class="row-sub" id="exam-tarih"></span>
+                </span>
+                <span class="exam-count" id="exam-count"></span>
+            </section>
 
             <!-- Diğer bölümler -->
             <nav class="list-group" aria-label="Diğer bölümler">
                 <a href="hesaplayici.html" class="list-row">
                     <span class="row-icon tint-green"><i class="fa-solid fa-calculator"></i></span>
                     <span class="row-text">
-                        <span class="row-title">Not Hesaplayıcı</span>
-                        <span class="row-sub">Blok ortalaması ve gereken final</span>
+                        <span class="row-title">Not Hesaplayıcı <span class="external-pill hidden" id="calc-pill">Dönem 1</span></span>
+                        <span class="row-sub" id="calc-sub">Blok ortalaması ve gereken final</span>
                     </span>
                     <i class="fa-solid fa-chevron-right row-chevron"></i>
                 </a>
@@ -86,11 +107,20 @@
                 <a href="https://omu-tipplatformu.vercel.app/" target="_blank" rel="noopener noreferrer" class="list-row">
                     <span class="row-icon tint-gray"><i class="fa-solid fa-graduation-cap"></i></span>
                     <span class="row-text">
-                        <span class="row-title">Üst Dönemler Portalı <span class="external-pill">Dış site</span></span>
-                        <span class="row-sub">Üst dönemler için hesaplayıcı ve arşiv</span>
+                        <span class="row-title">Anıl Çırak'ın internet sitesi <span class="external-pill">Dış site</span></span>
+                        <span class="row-sub is-wrap">Anıl Çırak'ın üst dönemler için kendi hazırladığı site</span>
                     </span>
                     <i class="fa-solid fa-arrow-up-right-from-square row-chevron"></i>
                 </a>
+
+                <button type="button" class="list-row" data-ayar>
+                    <span class="row-icon tint-blue"><i class="fa-solid fa-circle-half-stroke"></i></span>
+                    <span class="row-text">
+                        <span class="row-title">Görünüm</span>
+                        <span class="row-sub">Açık/koyu tema ve animasyonlar</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right row-chevron"></i>
+                </button>
 
                 <!-- install.js uygulama olarak açılmadıysa gösterir -->
                 <button type="button" id="install-btn" class="list-row hidden">
@@ -114,8 +144,9 @@
         <!-- Alt Bilgi (Footer) -->
 
         <footer class="footer">
-            <p><strong>OMÜ Tıp Dönem 1 Portalı</strong> • 2026 • Ahmet Efe Akbulut</p>
+            <p><strong>Piriformis</strong> • 2026 • Ahmet Efe Akbulut</p>
             <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir. <span id="armut">Armutları seviniz.</span></p>
+            <p class="disclaimer"><a href="gizlilik.html" class="footer-link">Gizlilik Politikası</a></p>
         </footer>
     </div>
 
@@ -130,6 +161,8 @@
         </div>
     </div>
 
+    <script src="donemler.js" defer></script>
+    <script src="anasayfa.js" defer></script>
     <script src="ui.js" defer></script>
     <script src="install.js" defer></script>
     <script src="egg.js" defer></script>
