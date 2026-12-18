@@ -1420,23 +1420,7 @@ h1 {
     }
 }
 
-/* Önizleme notu ve "yakında" durumları */
-.ornek-not {
-    font-size: 12px;
-    color: var(--text-secondary);
-    background: var(--fill-2);
-    border: 1px dashed var(--line-3);
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.ornek-not i {
-    color: var(--accent);
-}
-
+/* "Yakında" durumları */
 .res-link-btn.is-soon {
     color: var(--text-secondary);
     border-style: dashed;
@@ -1703,11 +1687,6 @@ h1 {
     gap: 6px;
 }
 
-.exam-label .external-pill {
-    text-transform: none;
-    letter-spacing: 0;
-}
-
 .exam-strip .row-sub {
     white-space: normal;
 }
@@ -1740,7 +1719,7 @@ h1 {
 
 /* Hesaplayıcı: notların saklandığı bilgisi */
 .save-note {
-    margin-top: 6px;
+    margin-top: 10px;
     font-size: 11px;
     color: var(--text-secondary);
     display: flex;
@@ -1843,4 +1822,72 @@ h1 {
 /* Form spam koruması: gizli alan */
 .hp-field {
     display: none !important;
+}
+
+/* Hesaplayıcı: gelişim sınavları, yıl sonu sınavı ve ipuçları */
+.gelisim-card,
+.final-card {
+    margin-top: 10px;
+}
+
+.gelisim-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.gelisim-card .grid-two {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.input-hint {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+#hesapla-btn {
+    margin-top: 18px;
+}
+
+/* Kaynakları henüz eklenmemiş dönem */
+.kaynak-yakinda {
+    text-align: center;
+    padding: 28px 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.kaynak-yakinda .yakinda-ikon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--accent);
+    background: var(--fill-2);
+    border: 1px solid var(--line-2);
+}
+
+.kaynak-yakinda h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.kaynak-yakinda p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+.kaynak-yakinda .res-link-btn {
+    margin-top: 6px;
 }

@@ -1,284 +1,347 @@
-// OMÜ Tıp Dönem 1 - Kurul ve AKTS Dağılımı
-// Toplam: 1 + 4 + 5 + 3 + 5 + 5 + 5 + 5 + 9 = 42 AKTS
-const kurullar = [
-    { id: 'k_uyum', akts: 1, defaultVal: 100 }, // Uyum Haftası (Sabit 100)
-    { id: 'k1', akts: 4 },                      // 1. Blok: Hayatın Temeli
-    { id: 'k2', akts: 5 },                      // 2. Blok: Yaşam
-    { id: 'k3', akts: 3 },                      // 3. Blok: Seçmeli Kurul
-    { id: 'k4', akts: 5 },                      // 4. Blok: Beslenme
-    { id: 'k5', akts: 5 },                      // 5. Blok: Enerji
-    { id: 'k6', akts: 5 },                      // 6. Blok: Mikroçevrede Denge (MÇD)
-    { id: 'k7', akts: 5 },                      // 7. Blok: Üreme
-    { id: 'k8', akts: 9 }                       // 8. Blok: Destek ve Hareket
+// OMÜ Tıp Dönem 1-2-3 not hesaplayıcı
+// Kaynak: Tıp Fakültesi Eğitim-Öğretim ve Sınav Yönergesi (R3, Şubat 2026), Madde 22, 23 ve 26.
+// Bloklar ve AKTS'ler donemler.js'teki "dersler" listesinden gelir.
+//
+// Yıl sonu başarı puanı (Tablo 2):
+//   Blok başarı puanı × 0.50 + Yıl sonu sınavı × 0.25 + PDÖ × 0.10 + MDU × 0.10 + Gelişim × 0.05
+// Blok başarı puanı 80 ve üzerindeyse (dilekçeyle) yıl sonu sınavından muaf olunur:
+//   Blok başarı puanı × 0.75 + PDÖ × 0.10 + MDU × 0.10 + Gelişim × 0.05
+// Geçmek için yıl sonu başarı puanı en az 69.50 (nihai 70), yıl sonu sınavı en az 49.50 olmalı.
+// Gelişim: Dönem 1'de son iki sınavdan yüksek olan, Dönem 2 ve 3'te son ikisinin ortalaması.
+
+const KURAL = {
+    muafiyet: 80,
+    gecme: 69.5,
+    sinavBaraji: 49.5,
+    blok: 0.5,
+    blokMuaf: 0.75,
+    sinav: 0.25,
+    pdo: 0.1,
+    mdu: 0.1,
+    gelisim: 0.05
+};
+
+// Tablo 1: Öğrenci başarı göstergesi (nihai puana göre)
+const HARF = [
+    [90, 'AA', '4.00'], [85, 'BA', '3.57'], [80, 'BB', '3.35'], [75, 'CB', '3.14'],
+    [70, 'CC', '2.92'], [40, 'DC', '2.71'], [30, 'DD', '1.42'], [0, 'FF', '0.00']
 ];
 
-// Bir input kutusundaki notu okur.
-// Boşsa null, 0-100 dışında ya da sayı değilse NaN döner.
+const r2 = (x) => Math.round(x * 100 + 1e-9) / 100; // 69.475 -> 69.48 (kayan nokta hatası olmadan)
+const f2 = (x) => r2(x).toFixed(2);
+const harfNotu = (nihai) => HARF.find((h) => nihai >= h[0]);
+
+// Saf hesap: girişlerden sonucu üretir (DOM'a dokunmaz)
+// girdi: { bloklar: [{akts, not}], mdu, pdo, gelisimler: [..], gelisimTuru, sinav }
+function yilSonuHesapla(girdi) {
+    let toplam = 0, akts = 0;
+    girdi.bloklar.forEach((b) => { toplam += b.not * b.akts; akts += b.akts; });
+    const bbp = r2(toplam / akts);
+
+    const gel = girdi.gelisimler;
+    const gelisim = gel.length === 0 ? 0
+        : girdi.gelisimTuru === 'enYuksek' ? Math.max(...gel)
+        : gel.reduce((s, x) => s + x, 0) / gel.length;
+
+    const diger = girdi.pdo * KURAL.pdo + girdi.mdu * KURAL.mdu + gelisim * KURAL.gelisim;
+    const muafYbp = r2(bbp * KURAL.blokMuaf + diger);
+    const taban = bbp * KURAL.blok + diger;
+    const gereken = Math.max(KURAL.sinavBaraji, Math.ceil(((KURAL.gecme - taban) / KURAL.sinav) * 100 - 1e-9) / 100);
+    const ybp = girdi.sinav === null ? null : r2(taban + girdi.sinav * KURAL.sinav);
+
+    return {
+        bbp, gelisim, diger, muafYbp, gereken, ybp,
+        muafHakki: bbp >= KURAL.muafiyet,
+        muafGecer: muafYbp >= KURAL.gecme,
+        sinavGecti: girdi.sinav !== null && girdi.sinav >= KURAL.sinavBaraji,
+        ybpGecti: ybp !== null && ybp >= KURAL.gecme
+    };
+}
+
+// ==========================================================
+// Sayfa
+// ==========================================================
+const DONEMLER = window.PIRI_DONEMLER || [];
+let donem = null;
+
+const $ = (id) => document.getElementById(id);
+const kutuId = (i) => 'blok-' + i;
+
 function notOku(id) {
-    const inputElem = document.getElementById(id);
-    if (!inputElem || inputElem.value.trim() === '') return null;
-    const val = parseFloat(inputElem.value);
+    const el = $(id);
+    if (!el || el.value.trim() === '') return null;
+    const val = parseFloat(el.value.replace(',', '.'));
     if (isNaN(val) || val < 0 || val > 100) return NaN;
     return val;
 }
 
-const alanAdlari = {
-    k1: '1. Blok', k2: '2. Blok', k3: '3. Blok', k4: '4. Blok',
-    k5: '5. Blok', k6: '6. Blok', k7: '7. Blok', k8: '8. Blok',
-    mdu: 'MDÜ', pdo: 'PDÖ', 'final-input': 'Final'
-};
+function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+}
+
+function satirlariCiz() {
+    const liste = $('komite-list');
+    const satirlar = donem.dersler.map((d, i) => {
+        const row = el('div', 'komite-row');
+        const info = el('div', 'row-info');
+        const ad = el('span', 'komite-name', d.ad);
+        ad.id = 'ad-' + kutuId(i);
+        info.append(el('span', 'komite-badge', d.sabit !== undefined ? 'Giriş' : (donem.dersler.slice(0, i + 1).filter((x) => x.sabit === undefined).length) + '. Blok'),
+                    ad, el('span', 'akts-pill', d.akts + ' AKTS'));
+        const inp = el('input', d.sabit !== undefined ? 'input-fixed' : 'score-input');
+        inp.id = kutuId(i);
+        inp.setAttribute('aria-labelledby', ad.id);
+        if (d.sabit !== undefined) {
+            inp.type = 'text';
+            inp.value = d.sabit;
+            inp.readOnly = true;
+            inp.title = 'Standart ' + d.sabit + ' olarak kabul edilir';
+        } else {
+            inp.type = 'number';
+            inp.min = '0';
+            inp.max = '100';
+            inp.step = 'any';
+            inp.inputMode = 'decimal';
+            inp.placeholder = '0-100';
+            inp.addEventListener('input', notlariSakla);
+        }
+        row.append(info, inp);
+        return row;
+    });
+    liste.replaceChildren(...satirlar);
+
+    const toplamAkts = donem.dersler.reduce((s, d) => s + d.akts, 0);
+    $('akts-toplam').textContent = 'Toplam ' + toplamAkts + ' AKTS üzerinden ağırlıklı hesaplanır.';
+    $('calc-baslik').textContent = donem.ad + ' Not Hesaplayıcı';
+    document.title = donem.ad + ' Not Hesaplayıcı | Piriformis';
+    $('gelisim-not').textContent = donem.gelisim === 'enYuksek'
+        ? 'Son iki gelişim sınavından yüksek olan alınır.'
+        : 'Son iki gelişim sınavının ortalaması alınır.';
+}
+
+function sonucGoster(durum, baslik, metin) {
+    const ikonlar = { success: 'fa-circle-check text-green', info: 'fa-circle-info text-blue', danger: 'fa-triangle-exclamation text-red' };
+    const renk = { success: 'text-green', info: 'text-blue', danger: 'text-red' }[durum];
+    const banner = $('status-banner');
+    banner.className = 'status-banner banner-' + durum;
+    const ikon = el('i', 'fa-solid ' + ikonlar[durum]);
+    ikon.style.fontSize = '24px';
+    ikon.setAttribute('aria-hidden', 'true');
+    const kutu = el('div');
+    kutu.append(el('h3', renk, baslik), el('p', null, metin));
+    banner.replaceChildren(ikon, kutu);
+    return renk;
+}
+
+function metrik(id, deger, renk) {
+    const m = $(id);
+    m.textContent = deger;
+    m.className = 'metric-value' + (renk ? ' ' + renk : '');
+}
+
+// Nihai puan tam sayıya yuvarlanır (69.50 = 70). Geçilemiyorsa harf yerine "Bütünleme" yazar.
+function nihaiYaz(ybp, gecti) {
+    if (ybp === null) { $('res-nihai').textContent = 'Geçme: 69.50 (nihai 70)'; return; }
+    const nihai = Math.round(ybp);
+    const h = harfNotu(nihai);
+    $('res-nihai').textContent = 'Nihai ' + nihai + ' · ' + (gecti ? h[1] + ' (' + h[2] + ')' : 'Bütünleme');
+}
 
 function hesapla() {
-    let agirlikliToplam = 0;
-    let girilenAktsToplami = 0;
-    let girilenKurulSayisi = 0;
-    const hataliAlanlar = [];
+    const hatali = [];
+    const bloklar = [];
+    let girilmeyen = 0;
+    donem.dersler.forEach((d, i) => {
+        if (d.sabit !== undefined) { bloklar.push({ akts: d.akts, not: d.sabit }); return; }
+        const v = notOku(kutuId(i));
+        if (v === null) { girilmeyen++; return; }
+        if (isNaN(v)) { hatali.push(d.ad); return; }
+        bloklar.push({ akts: d.akts, not: v });
+    });
 
-    // 1. Kurul notlarını topla
-    for (let k of kurullar) {
-        let val = notOku(k.id);
-
-        // Uyum haftası için değer boşsa varsayılan 100 al
-        if (k.defaultVal !== undefined && (val === null || isNaN(val))) {
-            val = k.defaultVal;
-        }
-
-        if (val === null) continue;
-        if (isNaN(val)) {
-            hataliAlanlar.push(alanAdlari[k.id] || k.id);
-            continue;
-        }
-
-        agirlikliToplam += val * k.akts;
-        girilenAktsToplami += k.akts;
-        if (k.id !== 'k_uyum') girilenKurulSayisi++;
-    }
-
-    // MDÜ ve PDÖ (Boş bırakılırsa 100 varsayılır)
     let mdu = notOku('mdu');
     let pdo = notOku('pdo');
-    // Opsiyonel Final Notu Kutusu
-    const girilenFinal = notOku('final-input');
+    const g1 = notOku('gelisim1');
+    const g2 = notOku('gelisim2');
+    const sinav = notOku('final-input');
+    [['MDU', mdu], ['PDÖ', pdo], ['1. Gelişim', g1], ['2. Gelişim', g2], ['Yıl Sonu Sınavı', sinav]]
+        .forEach(([ad, v]) => { if (Number.isNaN(v)) hatali.push(ad); });
 
-    if (Number.isNaN(mdu)) hataliAlanlar.push(alanAdlari.mdu);
-    if (Number.isNaN(pdo)) hataliAlanlar.push(alanAdlari.pdo);
-    if (Number.isNaN(girilenFinal)) hataliAlanlar.push(alanAdlari['final-input']);
-
-    if (hataliAlanlar.length > 0) {
-        alert("Notlar 0 ile 100 arasında olmalıdır. Lütfen şu alanları kontrol edin: " + hataliAlanlar.join(', '));
+    if (hatali.length) {
+        alert('Notlar 0 ile 100 arasında olmalıdır. Lütfen şu alanları kontrol edin: ' + hatali.join(', '));
         return;
     }
-
-    if (girilenKurulSayisi === 0) {
-        alert("Lütfen en az bir kurul sınav notu giriniz.");
+    const notluBlok = donem.dersler.filter((d) => d.sabit === undefined).length - girilmeyen;
+    if (notluBlok === 0) {
+        alert('Lütfen en az bir blok sınav notu giriniz.');
         return;
     }
-
     if (mdu === null) mdu = 100;
     if (pdo === null) pdo = 100;
+    const gelisimler = [g1, g2].filter((v) => v !== null);
 
-    // Blok Ortalaması
-    const blokOrtalamasi = agirlikliToplam / girilenAktsToplami;
-    const eksikKurulSayisi = kurullar.length - 1 - girilenKurulSayisi;
-    const eksikUyarisi = eksikKurulSayisi > 0
-        ? `<br><br><strong>Not:</strong> ${eksikKurulSayisi} blok notu girilmedi. Sonuç sadece girilen bloklara göre hesaplanmış bir tahmindir.`
-        : '';
+    const s = yilSonuHesapla({ bloklar, mdu, pdo, gelisimler, gelisimTuru: donem.gelisim, sinav });
 
-    // Arayüz Elementleri
-    const resultBox = document.getElementById('result-area');
-    const statusBanner = document.getElementById('status-banner');
-    const blokOrtVal = document.getElementById('res-blok-ort');
-    const gerekenFinalVal = document.getElementById('res-gereken-final');
-    const yilSonuVal = document.getElementById('res-yil-sonu');
-    const descExplainer = document.getElementById('res-explainer');
+    $('result-area').classList.remove('hidden');
+    metrik('res-blok-ort', f2(s.bbp));
 
-    if (resultBox) resultBox.classList.remove('hidden');
-    if (blokOrtVal) blokOrtVal.innerText = blokOrtalamasi.toFixed(2);
+    const notlar = [];
+    if (girilmeyen > 0) notlar.push(girilmeyen + ' blok notu girilmedi. Sonuç sadece girilen bloklara göre hesaplanmış bir tahmindir.');
+    if (gelisimler.length === 0) notlar.push('Gelişim sınavı notu girilmediği için 0 kabul edildi. Girdiğinizde yıl sonu puanınız en fazla 5 puan artar.');
 
-    // ==========================================================
-    // 1. DURUM: BLOK ORTALAMASI >= 80.00 (FİNALSİZ GEÇME / MUAFİYET)
-    // Formül: [(Blok * 0.75) + (MDÜ * 0.10) + (PDÖ * 0.10)] * (100 / 95)
-    // ==========================================================
-    if (blokOrtalamasi >= 80.00) {
-        const hamToplam = (blokOrtalamasi * 0.75) + (mdu * 0.10) + (pdo * 0.10);
-        const muafiyetNotu = hamToplam * (100 / 95);
+    const gelisimAciklama = gelisimler.length === 0 ? 'girilmedi'
+        : gelisimler.length === 1 ? 'Not: ' + gelisimler[0]
+        : (donem.gelisim === 'enYuksek' ? 'Yüksek olan: ' : 'Ortalama: ') + f2(s.gelisim);
+    const satir = (ad, oran, aciklama, deger) => '• ' + ad + ' (%' + oran + (aciklama ? ' · ' + aciklama : '') + '): ' + f2(deger);
+    const ortakSatirlar = [
+        satir('PDÖ', 10, 'Not: ' + pdo, pdo * KURAL.pdo),
+        satir('MDU', 10, 'Not: ' + mdu, mdu * KURAL.mdu),
+        satir('Gelişim', 5, gelisimAciklama, s.gelisim * KURAL.gelisim)
+    ];
 
-        statusBanner.className = 'status-banner banner-success';
-        statusBanner.innerHTML = `
-            <i class="fa-solid fa-circle-check text-green" style="font-size: 24px;"></i>
-            <div>
-                <h3 class="text-green">Tebrikler, Finalden Muafsınız!</h3>
-                <p>Blok ortalamanız 80.00 üzerinde olduğu için finale girmeden doğrudan geçtiniz.</p>
-            </div>
-        `;
+    let baslik, satirlar, sonSatir;
 
-        gerekenFinalVal.innerText = "Muaf";
-        gerekenFinalVal.className = "metric-value text-green";
-
-        yilSonuVal.innerText = muafiyetNotu.toFixed(2);
-        yilSonuVal.className = "metric-value text-green";
-
-        descExplainer.innerHTML = `
-            <strong>Finalsiz Geçme (Muafiyet) Hesabı:</strong><br>
-            • Blok Katkısı (%75): <strong>${(blokOrtalamasi * 0.75).toFixed(2)}</strong><br>
-            • MDÜ Katkısı (%10 - Not: ${mdu}): <strong>${(mdu * 0.10).toFixed(2)}</strong><br>
-            • PDÖ Katkısı (%10 - Not: ${pdo}): <strong>${(pdo * 0.10).toFixed(2)}</strong><br>
-            • Normalizasyon Çarpanı: <strong>100 / 95</strong><br>
-            <strong>Yıl Sonu Başarı Notunuz:</strong> [${hamToplam.toFixed(2)}] × (100/95) = <strong>${muafiyetNotu.toFixed(2)}</strong>${eksikUyarisi}
-        `;
-        return;
-    }
-
-    // ==========================================================
-    // 2. DURUM: BLOK ORTALAMASI < 80.00 (FİNALE GİRENLER)
-    // Formül: [(Blok * 0.50) + (Final * 0.25) + (MDÜ * 0.10) + (PDÖ * 0.10)] * (100 / 95)
-    // ==========================================================
-    const tabanBilesenler = (blokOrtalamasi * 0.50) + (mdu * 0.10) + (pdo * 0.10);
-
-    // SENARYO A: Kullanıcı Final Sınav Notunu Girdiyse
-    if (girilenFinal !== null) {
-        const hamYilSonu = tabanBilesenler + (girilenFinal * 0.25);
-        const gercekYilSonu = hamYilSonu * (100 / 95);
-
-        const barajGecti = girilenFinal >= 49.50;
-        const ortalamaGecti = gercekYilSonu >= 69.50;
-
-        if (barajGecti && ortalamaGecti) {
-            statusBanner.className = 'status-banner banner-success';
-            statusBanner.innerHTML = `
-                <i class="fa-solid fa-circle-check text-green" style="font-size: 24px;"></i>
-                <div>
-                    <h3 class="text-green">Tebrikler, Sınıfı Geçtiniz!</h3>
-                    <p>Girilen final notuyla 49.50 final barajını ve 69.50 yıl sonu barajını geçtiniz.</p>
-                </div>
-            `;
-            gerekenFinalVal.innerText = girilenFinal.toFixed(1);
-            gerekenFinalVal.className = "metric-value text-green";
-            yilSonuVal.innerText = gercekYilSonu.toFixed(2);
-            yilSonuVal.className = "metric-value text-green";
+    if (sinav === null && s.muafHakki) {
+        // Muafiyet: yıl sonu sınavına girmeden
+        if (s.muafGecer) {
+            const renk = sonucGoster('success', 'Yıl Sonu Sınavından Muaf Olabilirsiniz', 'Blok başarı puanınız 80.00 ve üzerinde. Muafiyet, öğrenci işlerine dilekçe verilerek istenir.');
+            metrik('res-gereken-final', 'Muaf', renk);
+            metrik('res-yil-sonu', f2(s.muafYbp), renk);
         } else {
-            statusBanner.className = 'status-banner banner-danger';
-            let hataSebebi = !barajGecti ? "Final notunuz 49.50 barajının altında kaldı." : "Yıl sonu ortalamanız 69.50 barajının altında kaldı.";
-            statusBanner.innerHTML = `
-                <i class="fa-solid fa-triangle-exclamation text-red" style="font-size: 24px;"></i>
-                <div>
-                    <h3 class="text-red">Bütünlemeye Kaldınız</h3>
-                    <p>${hataSebebi}</p>
-                </div>
-            `;
-            gerekenFinalVal.innerText = girilenFinal.toFixed(1);
-            gerekenFinalVal.className = "metric-value text-red";
-            yilSonuVal.innerText = gercekYilSonu.toFixed(2);
-            yilSonuVal.className = "metric-value text-red";
+            const renk = sonucGoster('info', 'Muafiyet Yetmiyor, Sınava Girin', 'Muaf olsanız yıl sonu puanınız ' + f2(s.muafYbp) + ' olur ve 69.50 barajının altında kalır.');
+            metrik('res-gereken-final', s.gereken > 100 ? '> 100' : s.gereken.toFixed(2), renk);
+            metrik('res-yil-sonu', f2(s.muafYbp), renk);
         }
-
-        descExplainer.innerHTML = `
-            <strong>Hesaplanan Yıl Sonu Notu Dökümü:</strong><br>
-            • Blok Katkısı (%50): <strong>${(blokOrtalamasi * 0.50).toFixed(2)}</strong><br>
-            • Final Katkısı (%25 - Not: ${girilenFinal}): <strong>${(girilenFinal * 0.25).toFixed(2)}</strong><br>
-            • MDÜ Katkısı (%10 - Not: ${mdu}): <strong>${(mdu * 0.10).toFixed(2)}</strong><br>
-            • PDÖ Katkısı (%10 - Not: ${pdo}): <strong>${(pdo * 0.10).toFixed(2)}</strong><br>
-            <strong>Yıl Sonu Notunuz:</strong> [${hamYilSonu.toFixed(2)}] × (100/95) = <strong>${gercekYilSonu.toFixed(2)}</strong>${eksikUyarisi}
-        `;
-        return;
-    }
-
-    // SENARYO B: Final Notu Boş Bırakıldıysa (Gereken Final Hesabı)
-    const gerekenHamToplam = 69.50 * 0.95; // 66.025
-    const gerekenFinalHam = (gerekenHamToplam - tabanBilesenler) / 0.25;
-    let gerekenFinal = Math.max(49.50, gerekenFinalHam);
-
-    if (gerekenFinal > 100) {
-        statusBanner.className = 'status-banner banner-danger';
-        statusBanner.innerHTML = `
-            <i class="fa-solid fa-triangle-exclamation text-red" style="font-size: 24px;"></i>
-            <div>
-                <h3 class="text-red">Bütünleme İhtimali Yüksek</h3>
-                <p>Mevcut blok ortalaması ile finalde 100 alınsa dahi 69.50 barajına ulaşılamıyor.</p>
-            </div>
-        `;
-        gerekenFinalVal.innerText = "> 100";
-        gerekenFinalVal.className = "metric-value text-red";
-        yilSonuVal.innerText = "--";
-        yilSonuVal.className = "metric-value text-red";
+        nihaiYaz(s.muafYbp, s.muafGecer);
+        baslik = 'Muafiyetle Yıl Sonu Başarı Puanı:';
+        satirlar = [satir('Blok başarı puanı', 75, null, s.bbp * KURAL.blokMuaf)].concat(ortakSatirlar);
+        sonSatir = 'Yıl sonu başarı puanınız: ' + f2(s.muafYbp);
+    } else if (sinav !== null) {
+        // Yıl sonu (ya da bütünleme) sınavı notu girilmiş
+        if (s.sinavGecti && s.ybpGecti) {
+            const renk = sonucGoster('success', 'Tebrikler, Sınıfı Geçtiniz!', 'Yıl sonu sınavı 49.50 barajını ve yıl sonu başarı puanı 69.50 barajını geçiyor.');
+            metrik('res-gereken-final', sinav.toFixed(2), renk);
+            metrik('res-yil-sonu', f2(s.ybp), renk);
+        } else {
+            const sebep = !s.sinavGecti ? 'Yıl sonu sınavı notunuz 49.50 barajının altında.' : 'Yıl sonu başarı puanınız 69.50 barajının altında.';
+            const but = s.gereken > 100 ? ' Bütünlemede 100 alınsa bile 69.50 barajına ulaşılamıyor.' : ' Bütünlemede en az ' + s.gereken.toFixed(2) + ' almanız gerekiyor.';
+            const renk = sonucGoster('danger', 'Bütünlemeye Kaldınız', sebep + but);
+            metrik('res-gereken-final', sinav.toFixed(2), renk);
+            metrik('res-yil-sonu', f2(s.ybp), renk);
+        }
+        nihaiYaz(s.ybp, s.sinavGecti && s.ybpGecti);
+        baslik = 'Yıl Sonu Başarı Puanı Dökümü:';
+        satirlar = [satir('Blok başarı puanı', 50, null, s.bbp * KURAL.blok), satir('Yıl sonu sınavı', 25, 'Not: ' + sinav, sinav * KURAL.sinav)].concat(ortakSatirlar);
+        sonSatir = 'Yıl sonu başarı puanınız: ' + f2(s.ybp);
+        if (s.muafHakki) notlar.push('Blok başarı puanınız 80.00 ve üzerinde. Muafiyet isteseydiniz yıl sonu puanınız ' + f2(s.muafYbp) + ' olurdu.');
     } else {
-        statusBanner.className = 'status-banner banner-info';
-        statusBanner.innerHTML = `
-            <i class="fa-solid fa-circle-info text-blue" style="font-size: 24px;"></i>
-            <div>
-                <h3 class="text-blue">Final Sınavına Girmeniz Gerekiyor</h3>
-                <p>Blok ortalamanız 80.00 altında olduğu için muafiyet kazanamadınız.</p>
-            </div>
-        `;
-        gerekenFinalVal.innerText = gerekenFinal.toFixed(1);
-        gerekenFinalVal.className = "metric-value text-blue";
-
-        const tahminiHam = tabanBilesenler + (gerekenFinal * 0.25);
-        const tahminiYilSonu = tahminiHam * (100 / 95);
-        yilSonuVal.innerText = tahminiYilSonu.toFixed(2);
-        yilSonuVal.className = "metric-value text-blue";
+        // Sınava girilecek: gereken not
+        if (s.gereken > 100) {
+            const renk = sonucGoster('danger', 'Bütünleme İhtimali Yüksek', 'Mevcut notlarla yıl sonu sınavında 100 alınsa bile 69.50 barajına ulaşılamıyor.');
+            metrik('res-gereken-final', '> 100', renk);
+            metrik('res-yil-sonu', '--', renk);
+            nihaiYaz(null);
+        } else {
+            const renk = sonucGoster('info', 'Yıl Sonu Sınavına Girmeniz Gerekiyor', 'Blok başarı puanınız 80.00 altında olduğu için muafiyet hakkınız yok. Geçmek için sınavda en az ' + s.gereken.toFixed(2) + ' almalısınız.');
+            metrik('res-gereken-final', s.gereken.toFixed(2), renk);
+            const tahmini = r2(s.bbp * KURAL.blok + s.diger + s.gereken * KURAL.sinav);
+            metrik('res-yil-sonu', f2(tahmini), renk);
+            nihaiYaz(tahmini, true);
+        }
+        baslik = 'Yıl Sonu Sınavıyla Geçme Hesabı:';
+        satirlar = [satir('Blok başarı puanı', 50, null, s.bbp * KURAL.blok)].concat(ortakSatirlar);
+        sonSatir = 'Sınav hariç toplam: ' + f2(s.bbp * KURAL.blok + s.diger) + ' · Sınavın katkısı: %25 · Sınav barajı: 49.50';
     }
 
-    descExplainer.innerHTML = `
-        <strong>Final ile Geçme Hesabı:</strong><br>
-        Formül: [(Blok × 0.50) + (Final × 0.25) + (MDÜ × 0.10) + (PDÖ × 0.10)] × (100/95) ≥ 69.50<br>
-        • Final barajı en az <strong>49.50</strong> puandır.<br>
-        • Final notunuz açıklandığında yukarıdaki kutucuğa yazarak kesinleşen ortalamanızı görebilirsiniz.${eksikUyarisi}
-    `;
+    const aciklama = $('res-explainer');
+    aciklama.replaceChildren();
+    const b = el('strong', null, baslik);
+    aciklama.append(b);
+    satirlar.forEach((t) => aciklama.append(document.createElement('br'), t));
+    aciklama.append(document.createElement('br'), el('strong', null, sonSatir));
+    notlar.forEach((t) => {
+        aciklama.append(document.createElement('br'), document.createElement('br'));
+        aciklama.append(el('strong', null, 'Not: '), t);
+    });
 }
 
 function sifirla() {
-    kurullar.forEach(k => {
-        const inp = document.getElementById(k.id);
-        if (inp && k.id !== 'k_uyum') {
-            inp.value = '';
-        }
+    donem.dersler.forEach((d, i) => {
+        const inp = $(kutuId(i));
+        if (inp && d.sabit === undefined) inp.value = '';
     });
-    const finalInp = document.getElementById('final-input');
-    if (finalInp) finalInp.value = '';
-    const resultBox = document.getElementById('result-area');
-    if (resultBox) resultBox.classList.add('hidden');
+    ['gelisim1', 'gelisim2', 'final-input'].forEach((id) => { $(id).value = ''; });
+    $('result-area').classList.add('hidden');
     notlariSakla();
 }
 
 // ==========================================================
-// Girilen notlar sadece bu cihazda saklanır; sayfa yeniden açılınca geri gelir
+// Girilen notlar sadece bu cihazda, dönem başına saklanır
 // ==========================================================
-const NOT_KEY = 'piri-notlar-d1';
-const saklananAlanlar = kurullar.filter(k => k.id !== 'k_uyum').map(k => k.id).concat(['mdu', 'pdo', 'final-input']);
+const DIGER_ALANLAR = ['mdu', 'pdo', 'gelisim1', 'gelisim2', 'final-input'];
+const notKey = () => 'piri-notlar-d' + donem.no;
 
 function notlariSakla() {
-    const notlar = {};
-    saklananAlanlar.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.value.trim() !== '') notlar[id] = el.value.trim();
+    const kayit = { bloklar: {} };
+    donem.dersler.forEach((d, i) => {
+        const inp = $(kutuId(i));
+        if (d.sabit === undefined && inp && inp.value.trim() !== '') kayit.bloklar[d.ad] = inp.value.trim();
+    });
+    DIGER_ALANLAR.forEach((id) => {
+        const v = $(id).value.trim();
+        if (v !== '') kayit[id] = v;
     });
     try {
-        if (Object.keys(notlar).length) localStorage.setItem(NOT_KEY, JSON.stringify(notlar));
-        else localStorage.removeItem(NOT_KEY);
+        const bos = Object.keys(kayit.bloklar).length === 0 && Object.keys(kayit).length === 1;
+        if (bos) localStorage.removeItem(notKey());
+        else localStorage.setItem(notKey(), JSON.stringify(kayit));
     } catch (e) {}
 }
 
 function notlariYukle() {
-    let notlar = null;
-    try { notlar = JSON.parse(localStorage.getItem(NOT_KEY) || 'null'); } catch (e) {}
-    if (!notlar || typeof notlar !== 'object') return;
+    let kayit = null;
+    try { kayit = JSON.parse(localStorage.getItem(notKey()) || 'null'); } catch (e) {}
+    // MDU ve PDÖ varsayılan 100, diğerleri boş
+    $('mdu').value = '100';
+    $('pdo').value = '100';
+    ['gelisim1', 'gelisim2', 'final-input'].forEach((id) => { $(id).value = ''; });
+    $('result-area').classList.add('hidden');
+    if (!kayit || typeof kayit !== 'object') return;
+
     let blokVar = false;
     let hepsiGecerli = true;
-    saklananAlanlar.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el || typeof notlar[id] !== 'string') return;
-        el.value = notlar[id];
-        const n = parseFloat(notlar[id]);
-        if (isNaN(n) || n < 0 || n > 100) hepsiGecerli = false;
-        if (/^k\d$/.test(id)) blokVar = true;
+    const gecerli = (s) => { const n = parseFloat(String(s).replace(',', '.')); return !isNaN(n) && n >= 0 && n <= 100; };
+    const bloklar = kayit.bloklar && typeof kayit.bloklar === 'object' ? kayit.bloklar : {};
+    donem.dersler.forEach((d, i) => {
+        const v = bloklar[d.ad];
+        if (d.sabit !== undefined || typeof v !== 'string') return;
+        $(kutuId(i)).value = v;
+        blokVar = true;
+        if (!gecerli(v)) hepsiGecerli = false;
+    });
+    DIGER_ALANLAR.forEach((id) => {
+        if (typeof kayit[id] !== 'string') return;
+        $(id).value = kayit[id];
+        if (!gecerli(kayit[id])) hepsiGecerli = false;
     });
     // Kayıtlı notlar geçerliyse sonucu da hemen göster
     if (blokVar && hepsiGecerli) hesapla();
 }
 
-saklananAlanlar.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', notlariSakla);
-});
-notlariYukle();
+function donemAc(no) {
+    const d = DONEMLER.find((x) => x.no === no && x.hesaplayici) || DONEMLER[0];
+    if (!d) return;
+    donem = d;
+    satirlariCiz();
+    notlariYukle();
+}
+
+if ($('komite-list')) {
+    DIGER_ALANLAR.forEach((id) => $(id).addEventListener('input', notlariSakla));
+    $('hesapla-btn').addEventListener('click', hesapla);
+    document.addEventListener('piri:donem', (e) => donemAc(e.detail));
+    donemAc(window.PiriAyar ? window.PiriAyar.donem() : 1);
+}

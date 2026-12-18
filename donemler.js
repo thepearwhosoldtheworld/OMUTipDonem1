@@ -1,21 +1,44 @@
-// Dönemlerin kaynakları: kaynaklar sayfası ve ana sayfa buradan beslenir.
-// Yeni bir blok eklemek için ilgili dönemin "bloklar" listesine bir satır yazmanız yeterli.
-// Linki henüz olmayan bir kaynakta link yerine null bırakın; sitede "Yakında" yazar.
-// eklendi: '2027-01-08' gibi bir tarih yazarsanız o blokta 7 gün boyunca "Yeni" etiketi çıkar.
-// sinavlar: ana sayfada sıradaki sınava kaç gün kaldığı gösterilir. Geçmiş tarihler kendiliğinden gizlenir.
+// Dönem bilgileri: kaynaklar sayfası, ana sayfa ve not hesaplayıcı buradan beslenir.
+//
+// bloklar: Kaynaklar sayfasındaki Drive linkleri. Linki henüz olmayan kaynakta null bırakın; sitede "Yakında" yazar.
+//   Liste boşsa ([]) o dönemin kaynaklar sayfasında "Yakında" görünür.
+//   eklendi: '2027-01-08' gibi bir tarih yazarsanız o blokta 7 gün boyunca "Yeni" etiketi çıkar.
+// dersler: Not hesaplayıcıdaki bloklar ve AKTS'leri (müfredat tablosu). sabit: not girilmez, bu değer kullanılır.
+//   Sosyal seçmeli, İngilizce, Türk Dili ve İnkılap Tarihi ortalamaya katılmadığı için listede yok.
+// gelisim: 'enYuksek' (son iki gelişim sınavından yüksek olan) ya da 'ortalama' (son ikisinin ortalaması).
+// sinavlar: 2026-2027 akademik takviminden. tarih: başlangıç günü, bitis: birden çok gün sürüyorsa son günü.
+//   blok: true olanlarda tarih, bloğun bitiş günüdür (blok sonu sınavı bloğun son günlerinde yapılır).
+//   Geçmiş tarihler ana sayfada kendiliğinden gizlenir.
 window.PIRI_DONEMLER = [
   {
     no: 1,
     ad: 'Dönem 1',
     altBaslik: 'Ders kaynakları, çıkmış sorular ve not hesaplayıcı',
     hesaplayici: true,
-    // ÖRNEK TARİHLER: gerçek sınav tarihleriyle değiştirip "ornek: true" kısmını silin
+    gelisim: 'enYuksek',
+    dersler: [
+      { ad: 'Uyum Haftası', akts: 1, sabit: 100 },
+      { ad: 'Hayatın Temeli', akts: 4 },
+      { ad: 'Yaşam', akts: 5 },
+      { ad: 'Seçmeli', akts: 3 },
+      { ad: 'Beslenme', akts: 5 },
+      { ad: 'Enerji', akts: 5 },
+      { ad: 'MÇD', akts: 5 },
+      { ad: 'Üreme', akts: 5 },
+      { ad: 'Destek ve Hareket', akts: 9 }
+    ],
     sinavlar: [
-      { ad: 'Beslenme Kurul Sınavı', tarih: '2027-01-08', ornek: true },
-      { ad: 'Enerji Kurul Sınavı', tarih: '2027-02-26', ornek: true },
-      { ad: 'Mikroçevrede Denge Kurul Sınavı', tarih: '2027-04-02', ornek: true },
-      { ad: 'Üreme Kurul Sınavı', tarih: '2027-05-07', ornek: true },
-      { ad: 'Destek ve Hareket Kurul Sınavı', tarih: '2027-06-11', ornek: true }
+      { ad: 'Hayatın Temeli Blok Sonu Sınavı', tarih: '2026-10-30', blok: true },
+      { ad: 'Yaşam Blok Sonu Sınavı', tarih: '2026-11-27', blok: true },
+      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2026-12-11', blok: true },
+      { ad: 'Beslenme Blok Sonu Sınavı', tarih: '2027-01-08', blok: true },
+      { ad: 'Enerji Blok Sonu Sınavı', tarih: '2027-02-05', blok: true },
+      { ad: 'MÇD Blok Sonu Sınavı', tarih: '2027-03-12', blok: true },
+      { ad: 'Üreme Blok Sonu Sınavı', tarih: '2027-04-09', blok: true },
+      { ad: 'Destek ve Hareket Blok Sonu Sınavı', tarih: '2027-05-28', blok: true },
+      { ad: 'Telafi ve NYKS Haftası', tarih: '2027-05-31', bitis: '2027-06-04' },
+      { ad: 'Yıl Sonu Sınavı', tarih: '2027-06-17', bitis: '2027-06-18' },
+      { ad: 'Bütünleme Sınavı', tarih: '2027-06-29', bitis: '2027-06-30' }
     ],
     arsivler: [
       { baslik: 'Ana Google Drive', aciklama: 'Dönem 1 ortak ders arşivi', ikon: 'drive', link: 'https://drive.google.com/drive/folders/1jaAFmyPYM9ubf--rq77Wt3O_IcuoYJis' },
@@ -32,43 +55,74 @@ window.PIRI_DONEMLER = [
     ]
   },
   {
-    // ÖRNEK: blok adları ve AKTS'ler yer tutucudur, gerçekleriyle değiştirilecek
     no: 2,
     ad: 'Dönem 2',
-    ornek: true,
-    altBaslik: 'Ders kaynakları ve çıkmış sorular',
-    hesaplayici: false,
+    altBaslik: 'Not hesaplayıcı ve sınav takvimi · Kaynaklar yakında',
+    hesaplayici: true,
+    gelisim: 'ortalama',
+    dersler: [
+      { ad: 'Büyüme, Gelişme ve Davranış', akts: 6 },
+      { ad: 'Beyin ve Duyular', akts: 7 },
+      { ad: 'Etik ve Tıbbi Araştırma Teknikleri', akts: 5 },
+      { ad: 'Kan', akts: 5 },
+      { ad: 'Zedelenme', akts: 3 },
+      { ad: 'Seçmeli', akts: 4 },
+      { ad: 'Savunma', akts: 7 },
+      { ad: 'Biyolojik Etkenler', akts: 7 }
+    ],
     sinavlar: [
-      { ad: 'Örnek Blok: Dolaşım ve Solunum Sınavı', tarih: '2027-01-15', ornek: true }
+      { ad: 'Büyüme, Gelişme ve Davranış Blok Sonu Sınavı', tarih: '2026-10-09', blok: true },
+      { ad: 'Beyin ve Duyular Blok Sonu Sınavı', tarih: '2026-12-04', blok: true },
+      { ad: 'Etik ve Tıbbi Araştırma Teknikleri Blok Sonu Sınavı', tarih: '2027-01-01', blok: true },
+      { ad: 'Kan Blok Sonu Sınavı', tarih: '2027-01-22', blok: true },
+      { ad: 'Zedelenme Blok Sonu Sınavı', tarih: '2027-02-26', blok: true },
+      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2027-03-19', blok: true },
+      { ad: 'Savunma Blok Sonu Sınavı', tarih: '2027-04-09', blok: true },
+      { ad: 'Biyolojik Etkenler Blok Sonu Sınavı', tarih: '2027-05-07', blok: true },
+      { ad: 'Telafi ve NYKS Haftası', tarih: '2027-05-10', bitis: '2027-05-14' },
+      { ad: 'Yıl Sonu Sınavı', tarih: '2027-06-10', bitis: '2027-06-13' },
+      { ad: 'Bütünleme Sınavı', tarih: '2027-06-26', bitis: '2027-06-30' }
     ],
-    arsivler: [
-      { baslik: 'Ana Google Drive', aciklama: 'Dönem 2 ortak ders arşivi', ikon: 'drive', link: null }
-    ],
-    bloklar: [
-      { ad: 'Örnek Blok: Dolaşım ve Solunum', akts: 6, ara: 'kalp akciğer fizyoloji', drive: null, cikmis: null, eklendi: '2026-12-17' },
-      { ad: 'Örnek Blok: Sinir Sistemi', akts: 7, ara: 'nöroanatomi beyin', drive: null, cikmis: null, eklendi: '2026-12-17' },
-      { ad: 'Örnek Blok: Sindirim ve Metabolizma', akts: 6, ara: 'gastrointestinal karaciğer', drive: null, cikmis: null },
-      { ad: 'Örnek Blok: Endokrin ve Üreme', akts: 5, ara: 'hormon', drive: null, cikmis: null }
-    ]
+    // Kaynaklar eklenince arsivler ve bloklar Dönem 1'deki gibi doldurulacak
+    arsivler: [],
+    bloklar: []
   },
   {
-    // ÖRNEK: blok adları ve AKTS'ler yer tutucudur, gerçekleriyle değiştirilecek
     no: 3,
     ad: 'Dönem 3',
-    ornek: true,
-    altBaslik: 'Ders kaynakları ve çıkmış sorular',
-    hesaplayici: false,
+    altBaslik: 'Not hesaplayıcı ve sınav takvimi · Kaynaklar yakında',
+    hesaplayici: true,
+    gelisim: 'ortalama',
+    dersler: [
+      { ad: 'Tıpta Profesyonellik', akts: 2 },
+      { ad: 'Gebelik ve Doğum', akts: 5 },
+      { ad: 'Tümörler', akts: 5 },
+      { ad: 'Solunum ve Dolaşım', akts: 6 },
+      { ad: 'Travma', akts: 5 },
+      { ad: 'Enfeksiyon', akts: 5 },
+      { ad: 'Endokrin Sistem', akts: 5 },
+      { ad: 'Seçmeli', akts: 4 },
+      { ad: 'Sindirim Sistemi', akts: 5 },
+      { ad: 'Nöro-Psikiyatriye Giriş', akts: 5 },
+      { ad: 'Yaşlanma', akts: 5 }
+    ],
     sinavlar: [
-      { ad: 'Örnek Blok: Enfeksiyon Hastalıkları Sınavı', tarih: '2027-01-22', ornek: true }
+      { ad: 'Tıpta Profesyonellik Blok Sonu Sınavı', tarih: '2026-09-18', blok: true },
+      { ad: 'Gebelik ve Doğum Blok Sonu Sınavı', tarih: '2026-10-09', blok: true },
+      { ad: 'Tümörler Blok Sonu Sınavı', tarih: '2026-10-30', blok: true },
+      { ad: 'Solunum ve Dolaşım Blok Sonu Sınavı', tarih: '2026-11-27', blok: true },
+      { ad: 'Travma Blok Sonu Sınavı', tarih: '2026-12-18', blok: true },
+      { ad: 'Enfeksiyon Blok Sonu Sınavı', tarih: '2027-01-15', blok: true },
+      { ad: 'Endokrin Blok Sonu Sınavı', tarih: '2027-02-26', blok: true },
+      { ad: 'Seçmeli Blok Sonu Sınavı', tarih: '2027-03-19', blok: true },
+      { ad: 'Sindirim Sistemi Blok Sonu Sınavı', tarih: '2027-04-09', blok: true },
+      { ad: 'Nöro-Psikiyatriye Giriş Blok Sonu Sınavı', tarih: '2027-04-30', blok: true },
+      { ad: 'Yaşlanma Blok Sonu Sınavı', tarih: '2027-05-21', blok: true },
+      { ad: 'Telafi ve NYKS Haftası', tarih: '2027-05-24', bitis: '2027-05-28' },
+      { ad: 'Yıl Sonu Sınavı', tarih: '2027-06-10', bitis: '2027-06-11' },
+      { ad: 'Bütünleme Sınavı', tarih: '2027-06-22', bitis: '2027-06-23' }
     ],
-    arsivler: [
-      { baslik: 'Ana Google Drive', aciklama: 'Dönem 3 ortak ders arşivi', ikon: 'drive', link: null }
-    ],
-    bloklar: [
-      { ad: 'Örnek Blok: Enfeksiyon Hastalıkları', akts: 7, ara: 'mikrobiyoloji farmakoloji', drive: null, cikmis: null },
-      { ad: 'Örnek Blok: Neoplazi', akts: 6, ara: 'onkoloji patoloji', drive: null, cikmis: null },
-      { ad: 'Örnek Blok: Kardiyovasküler Sistem', akts: 6, ara: 'kalp hastalıkları', drive: null, cikmis: null },
-      { ad: 'Örnek Blok: Hematopoetik Sistem', akts: 5, ara: 'kan hematoloji', drive: null, cikmis: null }
-    ]
+    arsivler: [],
+    bloklar: []
   }
 ];

@@ -9,7 +9,6 @@
   const quick = document.getElementById('quick-links');
   const noResults = document.getElementById('no-results');
   const title = document.getElementById('kaynak-baslik');
-  const ornekNot = document.getElementById('ornek-not');
 
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -96,6 +95,19 @@
   // Her dönemin blokları için arama metni bir kez hazırlanır ("yeni" yazınca yeni eklenenler çıkar)
   const index = DONEMLER.map((d) => d.bloklar.map((b) => trLower(b.ad + ' ' + (b.ara || '') + ' ' + b.akts + ' akts' + (yeniMi(b) ? ' yeni' : ''))));
 
+  // Kaynakları henüz eklenmemiş dönem için "Yakında" kutusu
+  function yakindaKutu(d) {
+    const kutu = el('div', 'kaynak-yakinda');
+    const ic = el('div', 'yakinda-ikon');
+    ic.append(ikon('fa-solid fa-hourglass-half'));
+    const a = el('a', 'res-link-btn');
+    a.href = 'hesaplayici.html';
+    a.append(ikon('fa-solid fa-calculator'), ' Not Hesaplayıcı');
+    kutu.append(ic, el('h3', null, d.ad + ' kaynakları yakında'),
+      el('p', null, 'Kaynaklar hazırlanıyor, eklendiğinde burada görünecek. Bu sırada not hesaplayıcıyı kullanabilirsiniz.'), a);
+    return kutu;
+  }
+
   let items = [];
   let order = [];
   let donemNo = 1;
@@ -105,14 +117,14 @@
     donemNo = d.no;
     title.textContent = d.ad + ' Kaynak & Arşiv';
     document.title = d.ad + ' Ders Kaynakları & Arşiv | Piriformis';
-    ornekNot.classList.toggle('hidden', !d.ornek);
     quick.replaceChildren(...d.arsivler.map(arsivKart));
+    quick.classList.toggle('hidden', d.arsivler.length === 0);
     // Sabitlenenler önce, sonra diğerleri; her grup kendi sırasında
     const sira = d.bloklar.map((b, i) => i);
     sira.sort((a, b) => (sabitMi(d.no, d.bloklar[b].ad) - sabitMi(d.no, d.bloklar[a].ad)) || a - b);
     order = sira;
     items = sira.map((i) => blokKart(d.bloklar[i], d.no));
-    list.replaceChildren(...items);
+    list.replaceChildren(...(items.length ? items : [yakindaKutu(d)]));
     ara();
   }
 
@@ -127,6 +139,10 @@
     });
 
     noResults.replaceChildren();
+    // Kaynağı olmayan dönemde arama boşsa sadece "Yakında" kutusu görünür
+    const yakinda = list.querySelector('.kaynak-yakinda');
+    if (yakinda) yakinda.classList.toggle('hidden', val !== '');
+    if (!items.length && val === '') shown = 1;
     if (shown === 0) {
       noResults.append(el('span', null, 'Bu dönemde sonuç bulunamadı.'));
       // Başka dönemlerde varsa oraya geçmeyi öner

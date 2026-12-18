@@ -41,8 +41,8 @@
                     <i class="fa-solid fa-calculator"></i>
                 </div>
                 <div>
-                    <h1>Dönem 1 Not Hesaplayıcı</h1>
-                    <p class="subtitle">Komite notları, muafiyet ve gereken final barajı analizi</p>
+                    <h1 id="calc-baslik">Dönem 1 Not Hesaplayıcı</h1>
+                    <p class="subtitle">Blok notları, muafiyet ve gereken yıl sonu sınavı notu</p>
                 </div>
             </div>
 
@@ -53,8 +53,8 @@
                     <span class="val text-green">Blok ≥ 80.00</span>
                 </div>
                 <div class="rule-chip">
-                    <span class="label">Muafiyet Ağırlığı</span>
-                    <span class="val text-blue">%75 + %20</span>
+                    <span class="label">Muafiyette Blok</span>
+                    <span class="val text-blue">%75</span>
                 </div>
                 <div class="rule-chip">
                     <span class="label">Geçme Barajı</span>
@@ -69,12 +69,20 @@
 
         <main class="page-main">
 
-        <!-- 1. Kısım: Blok (Komite) Sınav Notları -->
+        <!-- Dönem seçici (ayarlar.js) -->
+        <div class="seg donem-seg" role="radiogroup" aria-label="Dönem seçimi">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" role="radio" data-value="1">Dönem 1</button>
+            <button type="button" role="radio" data-value="2">Dönem 2</button>
+            <button type="button" role="radio" data-value="3">Dönem 3</button>
+        </div>
+
+        <!-- 1. Kısım: Blok Sınav Notları (script.js, donemler.js'teki derslerden çizer) -->
         <section class="card-section">
             <div class="section-title-wrap">
                 <div>
-                    <h2>Blok (Kurul) Sınav Notları</h2>
-                    <p class="section-desc">Toplam 42 AKTS üzerinden ağırlıklı hesaplanır.</p>
+                    <h2>Blok Sonu Sınav Notları</h2>
+                    <p class="section-desc" id="akts-toplam">Toplam 42 AKTS üzerinden ağırlıklı hesaplanır.</p>
                 </div>
                 <!-- Yanlışlıkla silinmesin diye basılı tutarak temizlenir (ui.js) -->
                 <button type="button" id="clear-btn" class="text-action-btn hold-btn" aria-label="Temizle (basılı tutun)">
@@ -83,143 +91,66 @@
                 </button>
             </div>
 
-            <div class="komite-list">
-                <!-- Uyum Haftası (1 AKTS - Sabit 100) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">Giriş</span>
-                        <span class="komite-name" id="ad-k_uyum">Uyum Haftası</span>
-                        <span class="akts-pill">1 AKTS</span>
-                    </div>
-                    <input type="text" id="k_uyum" aria-labelledby="ad-k_uyum" class="input-fixed" value="100" readonly title="Standart 100 olarak kabul edilir">
-                </div>
-
-                <!-- 1. Blok: Hayatın Temeli (4 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">1. Blok</span>
-                        <span class="komite-name" id="ad-k1">Hayatın Temeli</span>
-                        <span class="akts-pill">4 AKTS</span>
-                    </div>
-                    <input type="number" id="k1" aria-labelledby="ad-k1" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 2. Blok: Yaşam (5 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">2. Blok</span>
-                        <span class="komite-name" id="ad-k2">Yaşam</span>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <input type="number" id="k2" aria-labelledby="ad-k2" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 3. Blok: Seçmeli Kurul (3 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">3. Blok</span>
-                        <span class="komite-name" id="ad-k3">Seçmeli Kurul</span>
-                        <span class="akts-pill">3 AKTS</span>
-                    </div>
-                    <input type="number" id="k3" aria-labelledby="ad-k3" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 4. Blok: Beslenme (5 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">4. Blok</span>
-                        <span class="komite-name" id="ad-k4">Beslenme</span>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <input type="number" id="k4" aria-labelledby="ad-k4" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 5. Blok: Enerji (5 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">5. Blok</span>
-                        <span class="komite-name" id="ad-k5">Enerji</span>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <input type="number" id="k5" aria-labelledby="ad-k5" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 6. Blok: Mikroçevrede Denge (5 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">6. Blok</span>
-                        <span class="komite-name" id="ad-k6">Mikroçevrede Denge</span>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <input type="number" id="k6" aria-labelledby="ad-k6" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 7. Blok: Üreme (5 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">7. Blok</span>
-                        <span class="komite-name" id="ad-k7">Üreme</span>
-                        <span class="akts-pill">5 AKTS</span>
-                    </div>
-                    <input type="number" id="k7" aria-labelledby="ad-k7" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-
-                <!-- 8. Blok: Destek ve Hareket (9 AKTS) -->
-                <div class="komite-row">
-                    <div class="row-info">
-                        <span class="komite-badge">8. Blok</span>
-                        <span class="komite-name" id="ad-k8">Destek ve Hareket</span>
-                        <span class="akts-pill">9 AKTS</span>
-                    </div>
-                    <input type="number" id="k8" aria-labelledby="ad-k8" class="score-input" min="0" max="100" placeholder="0-100">
-                </div>
-                <p class="save-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Girdiğiniz notlar sadece bu cihazda saklanır, kimseyle paylaşılmaz.</p>
-            </div>
+            <div class="komite-list" id="komite-list"></div>
+            <p class="save-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Girdiğiniz notlar sadece bu cihazda saklanır, kimseyle paylaşılmaz.</p>
         </section>
 
-        <!-- 2. Kısım: Klinik & Uygulama Değerlendirmeleri ve Final Notu -->
+        <!-- 2. Kısım: Diğer değerlendirmeler ve yıl sonu sınavı -->
         <section class="card-section">
             <div class="section-title-wrap">
                 <div>
-                    <h2>Klinik & Uygulama Değerlendirmeleri</h2>
-                    <p class="section-desc">Yıl sonu ortalamasına %10'ar etki eder.</p>
+                    <h2>Diğer Değerlendirmeler</h2>
+                    <p class="section-desc">PDÖ ve MDU %10, gelişim sınavı %5 etki eder.</p>
                 </div>
             </div>
 
             <div class="grid-two">
                 <div class="sub-input-card">
-                    <label for="mdu">
-                        <span>Mesleki Beceri (MDÜ)</span>
-                        <span class="akts-pill">%10</span>
-                    </label>
-                    <input type="number" id="mdu" class="score-input" value="100" min="0" max="100" placeholder="100">
-                </div>
-
-                <div class="sub-input-card">
                     <label for="pdo">
                         <span>Probleme Dayalı Öğr. (PDÖ)</span>
                         <span class="akts-pill">%10</span>
                     </label>
-                    <input type="number" id="pdo" class="score-input" value="100" min="0" max="100" placeholder="100">
+                    <input type="number" id="pdo" class="score-input" value="100" min="0" max="100" step="any" inputmode="decimal" placeholder="100">
+                </div>
+
+                <div class="sub-input-card">
+                    <label for="mdu">
+                        <span>Multidisipliner Uyg. (MDU)</span>
+                        <span class="akts-pill">%10</span>
+                    </label>
+                    <input type="number" id="mdu" class="score-input" value="100" min="0" max="100" step="any" inputmode="decimal" placeholder="100">
                 </div>
             </div>
 
-            <!-- Opsiyonel Final Notu -->
-            <div class="sub-input-card" style="margin-top: 10px;">
-                <label for="final-input">
-                    <span>Final Sınav Notu <small style="color: var(--text-secondary);">(Belli değilse boş bırakınız)</small></span>
-                    <span class="akts-pill">%25</span>
-                </label>
-                <input type="number" id="final-input" class="score-input" min="0" max="100" placeholder="Örn: 65">
+            <div class="sub-input-card gelisim-card">
+                <div class="gelisim-head">
+                    <span id="gelisim-baslik">Gelişim Sınavları</span>
+                    <span class="akts-pill">%5</span>
+                </div>
+                <div class="grid-two">
+                    <input type="number" id="gelisim1" class="score-input" min="0" max="100" step="any" inputmode="decimal" placeholder="1. sınav" aria-label="1. gelişim sınavı notu" aria-describedby="gelisim-not">
+                    <input type="number" id="gelisim2" class="score-input" min="0" max="100" step="any" inputmode="decimal" placeholder="2. sınav" aria-label="2. gelişim sınavı notu" aria-describedby="gelisim-not">
+                </div>
+                <p class="input-hint" id="gelisim-not">Son iki gelişim sınavından yüksek olan alınır.</p>
             </div>
 
-            <button type="button" class="main-cta-btn" onclick="hesapla()" style="margin-top: 18px;">
+            <!-- Opsiyonel Yıl Sonu Sınavı Notu -->
+            <div class="sub-input-card final-card">
+                <label for="final-input">
+                    <span>Yıl Sonu Sınavı (Final)</span>
+                    <span class="akts-pill">%25</span>
+                </label>
+                <input type="number" id="final-input" class="score-input" min="0" max="100" step="any" inputmode="decimal" placeholder="Örn: 65" aria-describedby="final-not">
+                <p class="input-hint" id="final-not">Belli değilse boş bırakın. Bütünlemeye girdiyseniz bütünleme notunuzu yazın.</p>
+            </div>
+
+            <button type="button" class="main-cta-btn" id="hesapla-btn">
                 <i class="fa-solid fa-bolt"></i> Durumu Hesapla
             </button>
         </section>
 
         <!-- 3. Kısım: Dinamik Sonuç Panosu -->
-        <section id="result-area" class="result-dashboard hidden">
+        <section id="result-area" class="result-dashboard hidden" aria-live="polite">
             <div id="status-banner" class="status-banner">
                 <!-- script.js dinamik doldurur -->
             </div>
@@ -227,18 +158,18 @@
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-head">
-                        <span>BLOK ORTALAMASI</span>
+                        <span>BLOK BAŞARI PUANI</span>
                         <i class="fa-solid fa-chart-simple"></i>
                     </div>
                     <div id="res-blok-ort" class="metric-value">--</div>
                     <div class="metric-footer">
-                        <span>Ağırlıklı Kurul Notu</span>
+                        <span>AKTS ağırlıklı ortalama</span>
                     </div>
                 </div>
 
                 <div class="metric-card highlight-card">
                     <div class="metric-head">
-                        <span>FİNAL DURUMU</span>
+                        <span>YIL SONU SINAVI</span>
                         <i class="fa-solid fa-bullseye"></i>
                     </div>
                     <div id="res-gereken-final" class="metric-value">--</div>
@@ -254,7 +185,7 @@
                     </div>
                     <div id="res-yil-sonu" class="metric-value">--</div>
                     <div class="metric-footer">
-                        <span>Geçme Barajı: 69.50</span>
+                        <span id="res-nihai">Geçme: 69.50 (nihai 70)</span>
                     </div>
                 </div>
             </div>
@@ -264,17 +195,17 @@
             </div>
         </section>
 
-        <!-- Alt Bilgi (Footer) -->
         </main>
 
         <footer class="footer">
             <p><strong>OMÜ Tıp Portalı</strong> • 2026</p>
-            <p class="disclaimer">Yönergeye göre: Blok %50, Final %25, MDÜ %10, PDÖ %10 ağırlık toplanıp (100/95) ile ölçeklenir.</p>
+            <p class="disclaimer">Yönergeye göre: Blok %50, yıl sonu sınavı %25, PDÖ %10, MDU %10, gelişim %5. Muafiyette blok %75 sayılır.</p>
             <p class="disclaimer">Resmi kurum sayfası değildir, öğrenci inisiyatifidir. <a href="gizlilik.html" class="footer-link">Gizlilik Politikası</a></p>
         </footer>
     </div>
 
     <!-- Hesaplama Motoru -->
+    <script src="donemler.js"></script>
     <script src="script.js"></script>
     <script src="ui.js" defer></script>
     <script src="yenilikler.js" defer></script>
