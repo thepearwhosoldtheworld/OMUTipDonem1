@@ -193,7 +193,7 @@ body::before {
     gap: 16px;
 }
 
-.logo-badge, .mini-logo {
+.mini-logo {
     width: 48px;
     height: 48px;
     border-radius: 12px;
@@ -208,15 +208,28 @@ body::before {
     flex-shrink: 0;
 }
 
-.header .logo-badge {
-    margin: 0 auto 16px auto;
-}
-
 h1 {
     font-size: 24px;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--text-primary);
+}
+
+/* Ana sayfadaki "Piriformis" yazısı: Syne ExtraBold (SIL Open Font License, fonts/OFL-Syne.txt) */
+@font-face {
+    font-family: "Syne";
+    src: url("/fonts/syne-800.woff2") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+.home-layout .header h1 {
+    font-family: "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+    font-size: clamp(30px, 9.5vw, 44px);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
 }
 
 .subtitle {
