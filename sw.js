@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piriformis-v36';
+const CACHE_NAME = 'piriformis-v37';
 
 // Kurulumda önbelleğe alınan temel dosyalar (Cloudflare .html'siz adresleri kullanıyor)
 const CORE_ASSETS = [
@@ -21,7 +21,8 @@ const CORE_ASSETS = [
   '/logo.png',
   '/logo-512.png',
   '/favicon.ico',
-  '/arka-plan.jpg'
+  '/arka-plan.jpg',
+  '/fonts/syne-800.woff2'
 ];
 
 // Dış kaynaklardan sadece ikon kütüphanesi önbelleğe alınır
