@@ -22,6 +22,32 @@ const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs
 const HEADERS = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' };
 const PAGE_HEADERS = { ...HEADERS, 'Content-Security-Policy': CSP, 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
 
+const REMOTE_HEADERS = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+};
+
+// Sayfa ayrı bir kaynaktan alınır; kaynağın adresi ve anahtarı ayarlarda durur
+async function remote(env, path, request) {
+  const target = new URL(path, env.PAGE_ORIGIN);
+  const res = await fetch(target.toString(), {
+    method: request.method,
+    headers: { 'X-Origin-Key': env.PAGE_KEY || '', Accept: request.headers.get('Accept') || '*/*' },
+  });
+  if (res.status >= 500) throw new Error('remote ' + res.status);
+  const headers = new Headers();
+  for (const k of ['Content-Type', 'Last-Modified']) {
+    const v = res.headers.get(k);
+    if (v) headers.set(k, v);
+  }
+  headers.set('Cache-Control', /^\/(lib|fonts)\//.test(target.pathname) ? 'public, max-age=86400' : 'no-store');
+  for (const [k, v] of Object.entries(REMOTE_HEADERS)) headers.set(k, v);
+  return new Response(request.method === 'HEAD' ? null : res.body, { status: res.status, headers });
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -129,9 +155,26 @@ export async function onRequest(context) {
     try { return json(JSON.parse(env.PAGE_CONTENT)); } catch (_) { return json({}, 404); }
   }
 
-  let slug = url.pathname.replace(/^\/+|\/+$/g, '');
+  const parts = url.pathname.split('/').filter(Boolean);
+  let slug = parts[0] || '';
   try { slug = decodeURIComponent(slug); } catch (_) { return next(); }
   if (!env.PAGE_SLUG || !slug || norm(slug) !== norm(env.PAGE_SLUG)) return next();
+  const rest = parts.slice(1).join('/');
+  if (rest && !env.PAGE_ORIGIN) return next();
+
+  if ((request.method === 'GET' || request.method === 'HEAD') && env.PAGE_ORIGIN) {
+    // Sayfanın dosyaları göreli adresle yüklenir; adres "/" ile bitmeli
+    if (!rest && !url.pathname.endsWith('/')) {
+      return new Response(null, { status: 308, headers: { Location: url.pathname + '/' + url.search, 'Cache-Control': 'no-store' } });
+    }
+    try {
+      return await remote(env, '/' + rest, request);
+    } catch (_) {
+      if (rest) return new Response(null, { status: 502, headers: HEADERS });
+    }
+  }
+
+  if (rest) return next();
 
   if (request.method === 'GET' || request.method === 'HEAD') {
     return new Response(page(env), {
